@@ -1,0 +1,23 @@
+# Secrets and private keys
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.ppk
+.aws/
+credentials
+
+# Terraform local state and configuration
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
+crash.*.log
+
+# Local logs and evidence drafts
+*.log
+private-evidence/
