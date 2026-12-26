@@ -1,62 +1,126 @@
 # Module 01 — Cloud Computing Fundamentals
 
-**Learning record:** 26 December 2026  
-**Status:** Theory assessment passed (learner-reported); practical learning in progress.
+**Date:** 26 December 2026  
+**Level:** Beginner  
+**Status:** Learning and practical activities completed  
+**Environment:** Personal AWS account, Europe (London) — `eu-west-2`
 
-## Learning objectives
+## Project objective
 
-- Explain cloud computing and how it differs from owning physical infrastructure.
-- Distinguish IaaS, PaaS, and SaaS.
-- Describe public, private, and hybrid cloud deployment models.
-- Understand scalability, elasticity, availability, and shared responsibility.
-- Identify the purpose of core AWS infrastructure services.
+Develop a foundational understanding of cloud computing and explore the AWS Management Console before deploying infrastructure. This module focuses on service discovery, regional navigation, virtual server specifications and basic cost awareness.
 
-## Concepts studied
+## Theory studied
 
-| Concept | Understanding |
+- Cloud computing and the differences between traditional and cloud infrastructure.
+- IaaS, PaaS and SaaS service models.
+- Public, private and hybrid cloud deployment models.
+- Scalability, elasticity, high availability, fault tolerance and disaster recovery.
+- AWS shared responsibility model and pay-as-you-go pricing.
+- Core AWS infrastructure services, including EC2, VPC, EBS, S3, RDS, IAM and CloudWatch.
+
+The theory assessment was passed as reported by the learner. No numerical score was recorded.
+
+## Practical learning
+
+All six practical steps were completed through the AWS Management Console. The exercise was observational: no resources were launched or created.
+
+### Step 1 — AWS Console familiarisation
+
+**Purpose:** Understand how AWS provides access to cloud services and account information.
+
+**Activity:** Signed in to the AWS Management Console, examined the Console Home dashboard and reviewed the free-plan credit information.
+
+**Result:** Account access and console navigation were verified.
+
+**Evidence:** `01-aws-console-home.png`
+
+### Step 2 — London region selection
+
+**Purpose:** Understand that AWS resources are managed in geographical regions.
+
+**Activity:** Opened the region selector and chose Europe (London), `eu-west-2`, instead of Stockholm.
+
+**Result:** The London region was subsequently confirmed in the EC2 console.
+
+**Evidence:** `02-aws-region-selection.png`
+
+### Step 3 — EC2 service discovery and dashboard exploration
+
+**Purpose:** Understand how AWS presents virtual servers and related infrastructure resources.
+
+**Activity:** Located Amazon EC2 through the AWS search bar and opened its management dashboard. Reviewed the resource inventory.
+
+**Result:** Verified the initial resource state in the London region.
+
+| Resource | Observed quantity |
+|---|---:|
+| EC2 instances | 0 |
+| Running instances | 0 |
+| EBS volumes | 0 |
+| Key pairs | 0 |
+| Security groups | 1 |
+| Elastic IP addresses | 0 |
+| Load balancers | 0 |
+| Snapshots | 0 |
+| Default VPC | Present |
+
+**Evidence:** `03-ec2-service-discovery.png`, `04-ec2-resource-dashboard.png`
+
+### Step 4 — Instance types exploration
+
+**Purpose:** Understand that cloud virtual servers are available with different computing capacities and resource specifications.
+
+**Activity:** Opened EC2 Instance Types and examined the available server configurations, including vCPUs, memory, CPU architecture, local storage, network performance and hourly pricing.
+
+**Result:** The console displayed 865 instance types at the time of the exercise.
+
+**Evidence:** `05-ec2-instance-types.png`
+
+### Step 5 — t3.micro specifications
+
+**Purpose:** Understand the specifications of a small virtual server suitable for evaluating lightweight learning workloads.
+
+**Activity:** Filtered the instance types catalogue for `t3.micro`, selected the matching instance type and examined its detailed characteristics.
+
+| Specification | Observed value |
 |---|---|
-| Cloud computing | Access computing services on demand instead of owning all underlying hardware. |
-| IaaS | Customer manages the workload and guest operating system on rented infrastructure. Amazon EC2 is an example. |
-| PaaS | A managed application platform reduces the infrastructure administration burden. |
-| SaaS | A ready-to-use application delivered as a service. |
-| Public, private, hybrid cloud | Provider-hosted shared infrastructure, dedicated cloud infrastructure, and a combination of private and public infrastructure, respectively. |
-| Scalability | Changing capacity to meet workload requirements. |
-| Elasticity | Adjusting capacity dynamically in response to demand. |
-| High availability | Designing services to remain accessible despite component failures. |
-| Shared responsibility | AWS protects the underlying cloud infrastructure; customers protect their data, identities, configurations and workloads according to the service used. |
+| Instance family | T3 |
+| Instance size | Micro |
+| vCPUs | 2 |
+| Memory | 1 GiB |
+| Architecture | x86_64 |
+| Network performance | Up to 5 Gbps |
+| Local instance storage | Not listed |
+| Supported root device | EBS |
+| Hypervisor | Nitro |
+| Burstable performance support | True |
+| Free Tier eligibility | True (as displayed) |
 
-## Core AWS service mapping
+**Result:** Identified and interpreted the basic specifications and characteristics of an EC2 instance without launching it.
 
-| Infrastructure component | AWS service | Purpose |
-|---|---|---|
-| Compute | Amazon EC2 | Virtual server hosting |
-| Networking | Amazon VPC | Virtual network |
-| Object storage | Amazon S3 | Store objects |
-| Block storage | Amazon EBS | Persistent block storage for compatible compute instances |
-| Database | Amazon RDS | Managed relational databases |
-| Identity and access | AWS IAM | Manage access permissions |
-| Monitoring | Amazon CloudWatch | Monitor infrastructure and applications |
+**Evidence:** `06-t3-micro-specifications-and-pricing.png`, `07-t3-micro-instance-details.png`
 
-## Practical learning record
+### Step 6 — Basic EC2 pricing
 
-| Activity | Outcome |
-|---|---|
-| Access AWS Management Console | Console Home observed in a learner-provided screenshot. |
-| Explore region selector | Region selection menu observed; London selection reported by the learner. |
-| Deploy cloud resources | Not performed as part of this module. |
+**Purpose:** Understand the relationship between cloud computing capacity, operating system choice and operational cost.
 
-The console overview introduced the interface and available cloud services. Region selection is documented here only as an introductory navigation activity; detailed global infrastructure study belongs to a later module.
+**Activity:** Compared the London region on-demand hourly prices displayed for `t3.micro`.
 
-## Applied understanding exercise
+| Operating system | Observed hourly price (USD) |
+|---|---:|
+| Linux | $0.0118 |
+| Windows | $0.021 |
 
-**Pending:** Design a simple cloud architecture for a small business website. Identify the compute, network, storage, access control and monitoring services, explain their purpose, and distinguish AWS responsibilities from customer responsibilities.
+**Result:** Recognised that operating system choice and instance specifications influence computing cost. These were console-displayed prices on 26 December 2026, not a guarantee of future pricing or total costs. Storage, data transfer, other charges and applicable credits must be considered separately.
 
-No resource deployment is required for this exercise.
+**Evidence:** `06-t3-micro-specifications-and-pricing.png`
 
-## Evidence
+## Evidence index
 
-Console screenshots were reviewed during the guided learning session. They are not included in this public repository until account identifiers and any other private details are removed. No production deployment or advanced configuration is claimed.
+Seven genuine screenshots were captured during the practical session, organised and redacted for publication. The screenshot files are prepared separately and have not yet been uploaded to this repository.
 
-## Next milestone
+## Outcome
 
-Complete the applied architecture exercise and record the learner's explanation before marking Module 01 fully complete.
+Completed foundational theory and read-only AWS console exploration, identified EC2 resource types and interpreted a virtual server's specifications and basic pricing. No virtual server, storage volume or other infrastructure was deployed.
+
+**Module 01 is complete.** Detailed EC2 configuration and deployment are reserved for a later module.

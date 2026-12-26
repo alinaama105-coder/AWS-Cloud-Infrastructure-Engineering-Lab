@@ -1,9 +1,7 @@
 # AWS Cloud Infrastructure Engineering Lab
 
-A personal learning portfolio documenting AWS infrastructure concepts and hands-on exercises, one module at a time.
+A hands-on learning portfolio documenting verified AWS infrastructure exercises, one module at a time.
 
-## Module 01 — Cloud Computing Fundamentals
-
-[View Module 01 learning record](Module-01/README.md)
-
-**Status:** Theory completed (learner-reported assessment pass); practical learning in progress.
+| Module | Status |
+|---|---|
+| [Module 01 — Cloud Computing Fundamentals](Module-01/README.md) | Learning and practical activities completed |
