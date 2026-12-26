@@ -3,13 +3,13 @@
 | Lab detail | Configuration |
 | --- | --- |
 | Completion date | 26 December 2026 |
-| Level | Foundation / junior cloud engineering |
+| Level | Beginner — cloud computing fundamentals |
 | AWS environment | Personal AWS account |
 | Primary Region | Europe (London), `eu-west-2` |
 | Tools | AWS Management Console, Windows 11, Windows PowerShell 5.1, AWS CLI v2.44.8 |
 | Scope | Console exploration and read-only cloud resource discovery |
 | Evidence | 16 authentic screenshots |
-| Status | Theory and practical activities completed |
+| Status | Introductory learning and practical exercises completed |
 
 [Back to portfolio](../README.md)
 
@@ -17,49 +17,33 @@
 
 This lab establishes the foundation for administering AWS infrastructure. I explored the AWS console, selected a geographical Region, examined Amazon EC2 resource inventory, compared virtual server specifications and pricing, then reproduced the relevant discovery tasks using the AWS Command Line Interface (CLI) inside PowerShell.
 
-The objective was to understand the environment before deploying resources, rather than launching a server prematurely.
+As a beginner, my objective was to understand the AWS environment and learn basic discovery commands before deploying resources.
 
 ## 2. Learning objectives
 
-- Explain cloud computing, service models and the AWS shared responsibility model.
-- Navigate the management console and distinguish regional infrastructure from individual resources.
-- Identify EC2 instance families, compute capacity, memory and pricing.
+- Understand the basic purpose of cloud computing and Amazon EC2.
+- Navigate the AWS console and select a Region.
+- Identify basic EC2 instance specifications and compare displayed hourly prices.
 - Install and verify AWS CLI v2 on Windows.
 - Authenticate to AWS and verify the active identity.
 - Discover Regions and EC2 resources programmatically.
 - Interpret JSON responses and use JMESPath to extract information into readable tables.
 
-## 3. Technical fundamentals
+## 3. Technical fundamentals — what I learned today
 
-### Cloud computing and service models
+Before working with AWS, I wanted to understand the basic concepts behind the tasks in this lab.
 
-Cloud computing provides computing resources over a network without requiring the customer to own and operate the underlying hardware. Capacity can be allocated according to demand. [1]
-
-| Model | Concept | Example |
-| --- | --- | --- |
-| IaaS | Rent infrastructure and manage the guest operating system and applications. | Amazon EC2 |
-| PaaS | Use a managed application or platform service while focusing on application development. | AWS Elastic Beanstalk |
-| SaaS | Consume a finished application managed by its provider. | Web-based software services |
-
-Public, private and hybrid cloud models describe how infrastructure is made available and combined. A cloud platform supports scalability (adjusting capacity), elasticity (adjusting capacity with demand), high availability (maintaining access despite failures), fault tolerance (continuing operation through failures) and disaster recovery (restoring systems after disruption). These are design objectives, not properties achieved merely by opening the console.
-
-### AWS infrastructure and core services
-
-AWS operates Regions that contain isolated Availability Zones. Choosing a Region affects geography, service availability, latency and potentially cost. [2–3]
-
-| Service | Role |
+| Concept | What I learned from the exercise |
 | --- | --- |
-| EC2 | Virtual servers and compute |
-| VPC | Logical network isolation |
-| EBS | Block storage for EC2 |
-| S3 | Object storage |
-| RDS | Managed relational databases |
-| IAM | Identity and access management |
-| CloudWatch | Metrics, logs and monitoring |
+| Cloud computing | AWS provides computing resources without requiring me to buy a physical server. [1] |
+| AWS Region | I selected London (`eu-west-2`) as the geographical location for my learning environment. [2–3] |
+| Amazon EC2 | EC2 provides virtual servers in the cloud. I explored the service and its instance catalogue without launching a server. [5] |
+| Instance type | A configuration such as `t3.micro` specifies computing capacity. I identified its two vCPUs and 1 GiB of memory. [6] |
+| Cloud pricing | I compared the displayed Linux and Windows hourly rates and understood that cost depends on the selected resources. [7] |
+| AWS CLI | I installed the command-line tool and used it within PowerShell to retrieve information from AWS. [8–9] |
+| AWS account security | I verified the signed-in identity and learned that protecting account access is part of my responsibility as an AWS customer. [4, 10–12] |
 
-Under the shared responsibility model, AWS protects the infrastructure underlying its services; customers remain responsible for their data, access controls and applicable workload configurations. The distribution of responsibilities varies by service. [4]
-
-The theory assessment was passed as reported by the learner; no numerical score was recorded. The practical work below is the evidence of applied learning.
+These are introductory concepts. The following practical exercises show how I explored them using my own AWS learning account.
 
 ## 4. Lab environment and approach
 
@@ -353,7 +337,7 @@ The last four AWS API operations are discovery/identity operations, not deployme
 - Used a personal AWS account for the training exercise, not a client's AWS infrastructure.
 - No cloud resources were launched. Console and CLI discovery still involve normal AWS authentication and network requests.
 - Root credentials were used during the initial CLI sign-in, which is a security limitation of this lab. Before further hands-on AWS administration, use a suitable federated or non-root identity with temporary credentials, MFA and least-privilege permissions. [10–11]
-- MFA configuration, root logout and IAM policy configuration were not verified in this module; they must not be claimed as completed.
+- MFA configuration, root logout and IAM policy setup were outside the verified activities in this module.
 - The optional AI coding-agent integration was declined.
 - The evidence has been cropped and identifying values, authentication URLs and account details redacted for publication. Never publish access keys, session tokens or credential caches.
 - Use only networks and devices authorised for personal learning. Normal browsing and AWS API activity can still be logged or restricted by network administrators.
@@ -375,7 +359,7 @@ The last four AWS API operations are discovery/identity operations, not deployme
 
 ## 10. Conclusion
 
-Module 01 established a foundation in cloud computing and AWS administration. I explored the management console, interpreted EC2 resource and pricing information, installed the AWS CLI in Windows, authenticated, and verified regional and instance information programmatically.
+Module 01 introduced me to cloud computing and basic AWS navigation and discovery. I explored the management console, interpreted EC2 resource and pricing information, installed the AWS CLI in Windows, authenticated, and verified regional and instance information programmatically.
 
 All 16 screenshots document actual learning activity. No infrastructure was deployed. Account hardening, network design and EC2 provisioning are reserved for later practical modules.
 
