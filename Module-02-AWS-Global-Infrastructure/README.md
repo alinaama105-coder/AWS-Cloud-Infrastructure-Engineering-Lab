@@ -477,15 +477,9 @@ The discovery commands do not create, modify or delete AWS infrastructure. The l
 
 ## 11. Further reading
 
-Official AWS documentation used for reference and further study:
-
-- [AWS Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
-- [Amazon VPC — How Amazon VPC works](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html)
-- [AWS CLI — ec2 describe-availability-zones](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-availability-zones.html)
-- [Elastic Load Balancing — ALB target group health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
-- [Amazon Route 53 — Failover routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html)
-- [AWS Well-Architected Framework — Define recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html)
-- [AWS — Overview of Amazon Web Services (official whitepaper)](https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-overview/aws-overview.pdf)
+- [AWS — Overview of Amazon Web Services](https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-overview/aws-overview.pdf)
+- [AWS CLI — Command Reference](https://docs.aws.amazon.com/cli/latest/reference/)
+- [AWS Well-Architected Framework — Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html)
 
 ---
 [Back to portfolio](../README.md)
