@@ -23,6 +23,7 @@ The repository grows one module at a time. Modules 01 and 02 are observational f
 4. Review evidence and redact account-specific identifiers and authentication details before public publication.
 5. Separate live evidence from conceptual or AI-assisted diagrams; never claim that an undeployed design has been tested.
 6. Cross-check relevant observations against official AWS documentation and include references, security and cost considerations.
-7. Finalise the module README once practical evidence is complete, verify its screenshot links, then update the portfolio progress.
+7. Keep lab documentation timeless: omit calendar dates, completion dates and dated reference-review statements; describe observations and outcomes in the context of the exercise.
+8. Finalise the module README once practical evidence is complete, verify its screenshot links, then update the portfolio progress.
 
 Each completed module follows this same approach, building from beginner fundamentals towards progressively more advanced AWS infrastructure skills.

@@ -2,7 +2,6 @@
 
 | Lab detail | Configuration |
 | --- | --- |
-| Completion date | 28 December 2026 |
 | Level | Beginner — AWS infrastructure and resilience fundamentals |
 | AWS environment | Personal AWS learning account |
 | Primary Region | Europe (London), `eu-west-2` |
@@ -47,7 +46,7 @@ My objective as a beginner was to understand the infrastructure before provision
 
 I used the London Region in the AWS Management Console and specified the Region explicitly in AWS CLI commands. I inspected existing default resources without modifying them. The console provided a visual view, while the CLI returned structured data that I could filter, sort and compare using JMESPath.
 
-All displayed resource counts and availability results are observations from 28 December 2026, not guarantees of future capacity or service availability.
+Displayed resource counts and availability results reflect the lab observations.
 
 ## 5. Practical implementation — AWS Management Console
 
@@ -401,7 +400,7 @@ The discovery commands do not create, modify or delete AWS infrastructure. The l
 
 ## 11. Technical references and further reading
 
-Official AWS documentation reviewed on 28 December 2026 supports the technical explanations. The screenshots and captured command output are the evidence of my actual lab activity.
+Official AWS documentation supports the technical explanations. The screenshots and captured command output are the evidence of my actual lab activity.
 
 1. [AWS Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
 2. [AWS — Availability Zone IDs](https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html)
@@ -414,7 +413,7 @@ Official AWS documentation reviewed on 28 December 2026 supports the technical e
 9. [AWS Systems Manager — Public global infrastructure parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-global-infrastructure.html)
 10. [AWS CLI — ssm get-parameters-by-path](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameters-by-path.html)
 11. [AWS CLI — Login using console credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
-12. [AWS Well-Architected Framework — Deploy workloads to multiple locations](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html)
+12. [AWS Well-Architected Framework — Deploy workloads to multiple locations](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html)
 13. [Elastic Load Balancing — ALB target group health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
 14. [Amazon Route 53 — Failover routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html) and [active-passive failover](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html)
 15. [AWS Well-Architected Framework — Define recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html)
