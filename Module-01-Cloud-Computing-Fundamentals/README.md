@@ -366,7 +366,7 @@ All 16 screenshots document actual learning activity. No infrastructure was depl
 
 Official AWS documentation used for reference and further study:
 
-- [AWS — What is Cloud Computing?](https://aws.amazon.com/what-is-cloud-computing/)
+- [AWS — Overview of Amazon Web Services (official whitepaper)](https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-overview/aws-overview.pdf)
 - [Amazon EC2 User Guide — What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)
 - [AWS CLI v2 — Installing or updating the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 
