@@ -45,14 +45,14 @@ My objective as a beginner was to understand the infrastructure before provision
 
 | Concept | What I learned from the exercise |
 | --- | --- |
-| Region | A geographical AWS deployment area; I used London and compared it with Ireland and Frankfurt. [1] |
-| Availability Zone | A distinct fault-isolation location within a Region. Resources spread across multiple AZs can reduce dependence on a single location. [1, 12] |
-| AZ ID | A consistent identifier for a physical AZ across AWS accounts. I compared the zone names and IDs in both the console and CLI. [2] |
-| Local Zone / Wavelength Zone | Extensions of a Region that place selected services closer to users or telecommunications networks. They are not additional standard AZs. [1] |
-| VPC and subnet | A VPC is a regional virtual network; a subnet belongs to one AZ. My existing VPC covered four London AZs. [4–5] |
-| Route table / internet gateway | Route tables direct network traffic; an internet gateway enables a VPC to communicate with the internet when the necessary routing and addressing are present. [4–5] |
-| High availability | Redundant application targets in multiple AZs can reduce interruption during an AZ failure. [12–13] |
-| Disaster recovery | A separate recovery location and a documented recovery procedure can help restore service after a larger failure. [12, 15] |
+| Region | A geographical AWS deployment area; I used London and compared it with Ireland and Frankfurt. |
+| Availability Zone | A distinct fault-isolation location within a Region. Resources spread across multiple AZs can reduce dependence on a single location. |
+| AZ ID | A consistent identifier for a physical AZ across AWS accounts. I compared the zone names and IDs in both the console and CLI. |
+| Local Zone / Wavelength Zone | Extensions of a Region that place selected services closer to users or telecommunications networks. They are not additional standard AZs. |
+| VPC and subnet | A VPC is a regional virtual network; a subnet belongs to one AZ. My existing VPC covered four London AZs. |
+| Route table / internet gateway | Route tables direct network traffic; an internet gateway enables a VPC to communicate with the internet when the necessary routing and addressing are present. |
+| High availability | Redundant application targets in multiple AZs can reduce interruption during an AZ failure. |
+| Disaster recovery | A separate recovery location and a documented recovery procedure can help restore service after a larger failure. |
 
 </details>
 
@@ -66,7 +66,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 ### Step 1 — Identify London Availability Zones
 
-**What and why:** Region and AZ selection determine where workloads run and which failure domains they depend on. [1–2]
+**What and why:** Region and AZ selection determine where workloads run and which failure domains they depend on.
 
 **Implementation:** Opened the London EC2 dashboard and reviewed the listed AZ names and IDs.
 
@@ -78,7 +78,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 ### Step 2 — Explore AWS Global View
 
-**What and why:** AWS Global View provides a cross-Region perspective of supported EC2 and VPC resources. [3]
+**What and why:** AWS Global View provides a cross-Region perspective of supported EC2 and VPC resources.
 
 **Implementation:** Opened Region Explorer in AWS Global View and reviewed the global resource summary.
 
@@ -102,7 +102,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 ### Step 4 — Compare AWS Regions and opt-in status
 
-**What and why:** AWS Regions have different sets of AZs and zone extensions. Not every Region is enabled for a given account. [1]
+**What and why:** AWS Regions have different sets of AZs and zone extensions. Not every Region is enabled for a given account.
 
 **Implementation:** Opened **Regions and Zones** in AWS Global View and inspected Region codes, status and zone counts.
 
@@ -114,7 +114,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 ### Step 5 — Inspect London Region details and zone health
 
-**What and why:** The detailed Region view separates standard AZs from zone extensions and identifies whether a zone requires opt-in. [1–2]
+**What and why:** The detailed Region view separates standard AZs from zone extensions and identifies whether a zone requires opt-in.
 
 **Implementation:** Selected London from the Region list, clicked **View details**, and opened the Zones tab.
 
@@ -157,7 +157,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 ### Step 7 — Establish the VPC resource baseline
 
-**What and why:** Understanding the existing network inventory is important before designing or launching cloud workloads. [4–5]
+**What and why:** Understanding the existing network inventory is important before designing or launching cloud workloads.
 
 **Implementation:** Opened the regional VPC dashboard and reviewed the resource counters.
 
@@ -189,7 +189,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 ### Step 8 — Inspect subnet placement, CIDR ranges and routing
 
-**What and why:** Subnet placement determines the AZ in which a network interface and its associated zonal resource can reside. Public subnet routing and IP assignment also affect potential internet connectivity. [4–5]
+**What and why:** Subnet placement determines the AZ in which a network interface and its associated zonal resource can reside. Public subnet routing and IP assignment also affect potential internet connectivity.
 
 **Implementation:** Opened **Subnets** and inspected the subnet state, IPv4 CIDR blocks, AZs, available addresses, route table, network ACL and public IPv4 assignment settings.
 
@@ -219,11 +219,11 @@ Displayed resource counts and availability results reflect the lab observations.
 
 </details>
 
-**Result:** Each AZ contained one default public subnet. A /20 contains 4,096 IPv4 addresses; the observed usable count of 4,091 is consistent with five addresses reserved by AWS. [4] All four were configured to auto-assign public IPv4 addresses. This does not mean that every future instance will be reachable from the internet: addressing, routing, security groups, network ACLs and applicable public-access settings must all be considered.
+**Result:** Each AZ contained one default public subnet. A /20 contains 4,096 IPv4 addresses; the observed usable count of 4,091 is consistent with five addresses reserved by AWS. All four were configured to auto-assign public IPv4 addresses. This does not mean that every future instance will be reachable from the internet: addressing, routing, security groups, network ACLs and applicable public-access settings must all be considered.
 
 ### Step 9 — Inspect default VPC configuration and resource map
 
-**What and why:** The VPC resource map helps visualise how a regional network connects subnets in multiple AZs to routing and external connectivity. [4–5]
+**What and why:** The VPC resource map helps visualise how a regional network connects subnets in multiple AZs to routing and external connectivity.
 
 **Implementation:** Opened **Your VPCs**, selected the existing VPC, reviewed its details and switched to the Resource map tab.
 
@@ -249,7 +249,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 ### Step 10 — Verify London zone information through the AWS CLI
 
-**What and why:** The CLI provides programmatic verification of console observations and includes zone identifiers, types and opt-in states. [6]
+**What and why:** The CLI provides programmatic verification of console observations and includes zone identifiers, types and opt-in states.
 
 **Command:**
 
@@ -271,7 +271,7 @@ aws ec2 describe-availability-zones --region eu-west-2 --all-availability-zones 
 
 </details>
 
-**Troubleshooting:** The initial attempt returned "Your session has expired." I reauthenticated and successfully repeated the query. An expired session is an authentication issue, not evidence that a Region is unavailable. [11]
+**Troubleshooting:** The initial attempt returned "Your session has expired." I reauthenticated and successfully repeated the query. An expired session is an authentication issue, not evidence that a Region is unavailable.
 
 ![CLI evidence 01 — London availability zone verification](02-AWS-CLI-PowerShell/01-powershell-availability-zone-verification.webp)
 
@@ -315,7 +315,7 @@ foreach ($Region in $Regions) {
 
 ### Step 12 — Compare EC2 instance offerings by Availability Zone
 
-**What and why:** An instance type offered in one location is not necessarily offered in every location. Checking offerings before selecting deployment locations helps avoid incompatible design assumptions. [7]
+**What and why:** An instance type offered in one location is not necessarily offered in every location. Checking offerings before selecting deployment locations helps avoid incompatible design assumptions.
 
 **Command:**
 
@@ -344,7 +344,7 @@ aws ec2 describe-instance-type-offerings --region eu-west-2 --location-type avai
 
 ### Step 13 — Verify subnet attributes and address availability
 
-**What and why:** CLI output provides independent access to the same underlying subnet attributes visible in the console. Sorting by AZ helps compare network placement. [8]
+**What and why:** CLI output provides independent access to the same underlying subnet attributes visible in the console. Sorting by AZ helps compare network placement.
 
 **Command:**
 
@@ -360,7 +360,7 @@ aws ec2 describe-subnets --region eu-west-2 --query "sort_by(Subnets,&Availabili
 
 ### Step 14 — Discover regional AWS Systems Manager service availability
 
-**What and why:** Public AWS Systems Manager Parameter Store metadata can help discover where a service is offered, supporting architecture planning without deploying that service. [9–10]
+**What and why:** Public AWS Systems Manager Parameter Store metadata can help discover where a service is offered, supporting architecture planning without deploying that service.
 
 **Command:**
 
@@ -380,7 +380,7 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 **Scenario:** A company requires a website in London that continues operating if one AZ fails.
 
-**Proposed design:** An Application Load Balancer (ALB) serves two EC2 web servers, one in `eu-west-2a` and one in `eu-west-2b`. Both AZs are enabled for the ALB, with registered application targets and relevant health checks. This uses the actual AZ availability and EC2 offering data discovered earlier in the lab. [12–13]
+**Proposed design:** An Application Load Balancer (ALB) serves two EC2 web servers, one in `eu-west-2a` and one in `eu-west-2b`. Both AZs are enabled for the ALB, with registered application targets and relevant health checks. This uses the actual AZ availability and EC2 offering data discovered earlier in the lab.
 
 ![Architecture evidence 01 — Annotated Multi-AZ scenario](03-Architecture-Diagrams/01-ai-assisted-multi-az-scenario-annotated.webp)
 
@@ -396,7 +396,7 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 **Scenario:** A company's primary application and database operate in London, with a recovery environment in Ireland.
 
-**Proposed design:** Maintain recovery application infrastructure in Ireland and replicate the database from London to Ireland. Use a Route 53 failover routing configuration to direct new DNS resolutions towards a healthy recovery endpoint when the primary endpoint becomes unhealthy. For supported AWS alias targets, health can be evaluated through the target; other endpoints may use separately configured health checks. [14–15]
+**Proposed design:** Maintain recovery application infrastructure in Ireland and replicate the database from London to Ireland. Use a Route 53 failover routing configuration to direct new DNS resolutions towards a healthy recovery endpoint when the primary endpoint becomes unhealthy. For supported AWS alias targets, health can be evaluated through the target; other endpoints may use separately configured health checks.
 
 ![Architecture evidence 02 — Annotated disaster recovery scenario](03-Architecture-Diagrams/02-ai-assisted-disaster-recovery-scenario-annotated.webp)
 
@@ -416,7 +416,7 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 </details>
 
-**Lesson:** Cross-Region data replication can involve a delay, meaning recent data may not have reached the recovery Region when the primary fails. Recovery time depends on failure detection, application readiness, database promotion where required, and DNS caching. A suitable TTL may reduce the DNS delay, but it does not guarantee immediate rerouting. Route 53 changes DNS responses; it does not promote a database, replicate data, or automatically make an application ready. A recovery procedure and testing are required. The business must determine acceptable RTO and RPO values before selecting a recovery strategy. [14–15]
+**Lesson:** Cross-Region data replication can involve a delay, meaning recent data may not have reached the recovery Region when the primary fails. Recovery time depends on failure detection, application readiness, database promotion where required, and DNS caching. A suitable TTL may reduce the DNS delay, but it does not guarantee immediate rerouting. Route 53 changes DNS responses; it does not promote a database, replicate data, or automatically make an application ready. A recovery procedure and testing are required. The business must determine acceptable RTO and RPO values before selecting a recovery strategy.
 
 **Status:** Conceptual design only. No application, database replication, Route 53 records or regional failover test were deployed. No actual recovery times or data-loss measurements were obtained.
 
@@ -475,25 +475,16 @@ The discovery commands do not create, modify or delete AWS infrastructure. The l
 
 **Conclusion:** I completed all 16 infrastructure discovery and conceptual design exercises in Module 02. The practical work strengthened my understanding of regional and zonal boundaries, existing VPC configuration, resource discovery using the AWS CLI, and the distinction between high availability and disaster recovery. The 22 screenshots support the learning outcomes, with 20 live observations and 2 labelled conceptual exercises. This establishes a foundation for later hands-on infrastructure configuration and deployment.
 
-## 11. Technical references and further reading
+## 11. Further reading
 
-Official AWS documentation supports the technical explanations. The screenshots and captured command output are the evidence of my actual lab activity.
+Official AWS documentation used for reference and further study:
 
-1. [AWS Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
-2. [AWS — Availability Zone IDs](https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html)
-3. [Amazon EC2 — AWS Global View](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/global-view.html)
-4. [Amazon VPC — Default VPC components](https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc-components.html)
-5. [Amazon VPC — How Amazon VPC works](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html)
-6. [AWS CLI — ec2 describe-availability-zones](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-availability-zones.html)
-7. [AWS CLI — ec2 describe-instance-type-offerings](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-type-offerings.html)
-8. [AWS CLI — ec2 describe-subnets](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-subnets.html)
-9. [AWS Systems Manager — Public global infrastructure parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-global-infrastructure.html)
-10. [AWS CLI — ssm get-parameters-by-path](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameters-by-path.html)
-11. [AWS CLI — Login using console credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
-12. [AWS Well-Architected Framework — Deploy workloads to multiple locations](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html)
-13. [Elastic Load Balancing — ALB target group health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
-14. [Amazon Route 53 — Failover routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html) and [active-passive failover](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html)
-15. [AWS Well-Architected Framework — Define recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html)
+- [AWS Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html)
+- [Amazon VPC — How Amazon VPC works](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html)
+- [AWS CLI — ec2 describe-availability-zones](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-availability-zones.html)
+- [Elastic Load Balancing — ALB target group health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
+- [Amazon Route 53 — Failover routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html)
+- [AWS Well-Architected Framework — Define recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html)
 
 ---
 [Back to portfolio](../README.md)

@@ -34,13 +34,13 @@ Before working with AWS, I wanted to understand the basic concepts behind the ta
 
 | Concept | What I learned from the exercise |
 | --- | --- |
-| Cloud computing | AWS provides computing resources without requiring me to buy a physical server. [1] |
-| AWS Region | I selected London (`eu-west-2`) as the geographical location for my learning environment. [2–3] |
-| Amazon EC2 | EC2 provides virtual servers in the cloud. I explored the service and its instance catalogue without launching a server. [5] |
-| Instance type | A configuration such as `t3.micro` specifies computing capacity. I identified its two vCPUs and 1 GiB of memory. [6] |
-| Cloud pricing | I compared the displayed Linux and Windows hourly rates and understood that cost depends on the selected resources. [7] |
-| AWS CLI | I installed the command-line tool and used it within PowerShell to retrieve information from AWS. [8–9] |
-| AWS account security | I verified the signed-in identity and learned that protecting account access is part of my responsibility as an AWS customer. [4, 10–12] |
+| Cloud computing | AWS provides computing resources without requiring me to buy a physical server. |
+| AWS Region | I selected London (`eu-west-2`) as the geographical location for my learning environment. |
+| Amazon EC2 | EC2 provides virtual servers in the cloud. I explored the service and its instance catalogue without launching a server. |
+| Instance type | A configuration such as `t3.micro` specifies computing capacity. I identified its two vCPUs and 1 GiB of memory. |
+| Cloud pricing | I compared the displayed Linux and Windows hourly rates and understood that cost depends on the selected resources. |
+| AWS CLI | I installed the command-line tool and used it within PowerShell to retrieve information from AWS. |
+| AWS account security | I verified the signed-in identity and learned that protecting account access is part of my responsibility as an AWS customer. |
 
 These are introductory concepts. The following practical exercises show how I explored them using my own AWS learning account.
 
@@ -66,7 +66,7 @@ No EC2 instance, storage volume, network or other new cloud infrastructure was d
 
 ### Step 2 — Select the London Region
 
-**What and why:** A Region is a geographical AWS deployment area. Selecting the intended Region reduces the risk of unintentionally managing infrastructure elsewhere. [2–3]
+**What and why:** A Region is a geographical AWS deployment area. Selecting the intended Region reduces the risk of unintentionally managing infrastructure elsewhere.
 
 **Implementation:** Opened the Region selector and selected Europe (London), `eu-west-2`, instead of Stockholm.
 
@@ -78,7 +78,7 @@ No EC2 instance, storage volume, network or other new cloud infrastructure was d
 
 ### Step 3 — Discover Amazon EC2 and inspect its dashboard
 
-**What and why:** Amazon Elastic Compute Cloud (EC2) allows customers to provision virtual servers. The dashboard provides an overview of existing compute and related resources. [5]
+**What and why:** Amazon Elastic Compute Cloud (EC2) allows customers to provision virtual servers. The dashboard provides an overview of existing compute and related resources.
 
 **Implementation:** Searched for EC2 using the console search bar and selected the service result.
 
@@ -108,7 +108,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 ### Step 4 — Explore EC2 instance types
 
-**What and why:** An instance type specifies a virtual server's resource characteristics. Engineers choose different combinations of processor, memory, network and storage to suit workloads. [5–6]
+**What and why:** An instance type specifies a virtual server's resource characteristics. Engineers choose different combinations of processor, memory, network and storage to suit workloads.
 
 **Implementation:** Opened **Instance Types** from the EC2 navigation pane and inspected the catalogue.
 
@@ -120,7 +120,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 ### Step 5 — Inspect t3.micro specifications
 
-**What and why:** T3 instances are general-purpose burstable compute instances; understanding a small instance's limits is useful before choosing a learning workload. [6]
+**What and why:** T3 instances are general-purpose burstable compute instances; understanding a small instance's limits is useful before choosing a learning workload.
 
 **Implementation:** Filtered the catalogue for `t3.micro`. Read the matching row, then selected the instance type to inspect details.
 
@@ -149,7 +149,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 ### Step 6 — Interpret basic EC2 pricing
 
-**What and why:** On-demand compute cost depends on the instance type, Region and operating system. Pricing awareness helps avoid unnecessary spending. [7]
+**What and why:** On-demand compute cost depends on the instance type, Region and operating system. Pricing awareness helps avoid unnecessary spending.
 
 **Implementation:** Compared the hourly Linux and Windows prices in Evidence 06.
 
@@ -166,7 +166,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 ### Step 7 — Diagnose the missing CLI and install AWS CLI v2
 
-**What and why:** The AWS CLI lets administrators issue commands to AWS APIs from a terminal. Before using it, the executable must be installed and discoverable. [8]
+**What and why:** The AWS CLI lets administrators issue commands to AWS APIs from a terminal. Before using it, the executable must be installed and discoverable.
 
 **Implementation:** The initial `aws --version` attempt in Command Prompt was not recognised. In PowerShell, I checked whether the command was available:
 
@@ -200,7 +200,7 @@ aws --version
 
 ### Step 9 — Configure the CLI Region and start browser-based authentication
 
-**What and why:** AWS API operations require an authenticated context. The default Region determines where regional calls are directed when a Region is not specified. Browser-based CLI login obtains temporary credentials from the console sign-in flow. [9]
+**What and why:** AWS API operations require an authenticated context. The default Region determines where regional calls are directed when a Region is not specified. Browser-based CLI login obtains temporary credentials from the console sign-in flow.
 
 **Command:**
 
@@ -224,11 +224,11 @@ The browser then displayed the successful credential-sharing confirmation.
 
 *Evidence 12 — London Region entered, default CLI profile updated, and optional AI coding-agent integration declined. Authentication URL and identity details are redacted.*
 
-**Result:** The CLI default profile was associated with the personal AWS account. The actual lab used the account root identity during initial setup. This is recorded transparently, not recommended as an everyday administrative practice; future work should use an appropriate non-root identity and least-privilege permissions. [10–11]
+**Result:** The CLI default profile was associated with the personal AWS account. The actual lab used the account root identity during initial setup. This is recorded transparently, not recommended as an everyday administrative practice; future work should use an appropriate non-root identity and least-privilege permissions.
 
 ### Step 10 — Verify the authenticated AWS identity
 
-**What and why:** AWS Security Token Service (STS) can identify the principal making API calls. Checking identity before operating on resources helps prevent work in the wrong account. [12]
+**What and why:** AWS Security Token Service (STS) can identify the principal making API calls. Checking identity before operating on resources helps prevent work in the wrong account.
 
 **Command:**
 
@@ -244,7 +244,7 @@ aws sts get-caller-identity
 
 ### Step 11 — Discover enabled AWS Regions
 
-**What and why:** Region discovery helps administrators determine the regional scope available to an account. Querying the response is useful when a complete API object contains more fields than needed. [13, 16]
+**What and why:** Region discovery helps administrators determine the regional scope available to an account. Querying the response is useful when a complete API object contains more fields than needed.
 
 **Command:**
 
@@ -266,7 +266,7 @@ aws ec2 describe-regions --query "Regions[*].RegionName" --output table
 
 ### Step 12 — Verify the regional EC2 inventory
 
-**What and why:** Reading existing resources before infrastructure changes provides a baseline for the intended account and Region. [14]
+**What and why:** Reading existing resources before infrastructure changes provides a baseline for the intended account and Region.
 
 **Command:**
 
@@ -290,7 +290,7 @@ No EC2 instances were returned in the London Region during the query. This agree
 
 ### Step 13 — Retrieve t3.micro specifications programmatically
 
-**What and why:** Engineering workflows often need structured resource specifications rather than manually reading a console. The CLI can retrieve the same information through an API and select relevant fields for comparison. [15–17]
+**What and why:** Engineering workflows often need structured resource specifications rather than manually reading a console. The CLI can retrieve the same information through an API and select relevant fields for comparison.
 
 **Command:**
 
@@ -335,7 +335,7 @@ The last four AWS API operations are discovery/identity operations, not deployme
 
 - Used a personal AWS account for the training exercise, not a client's AWS infrastructure.
 - No cloud resources were launched. Console and CLI discovery still involve normal AWS authentication and network requests.
-- Root credentials were used during the initial CLI sign-in, which is a security limitation of this lab. Before further hands-on AWS administration, use a suitable federated or non-root identity with temporary credentials, MFA and least-privilege permissions. [10–11]
+- Root credentials were used during the initial CLI sign-in, which is a security limitation of this lab. Before further hands-on AWS administration, use a suitable federated or non-root identity with temporary credentials, MFA and least-privilege permissions.
 - MFA configuration, root logout and IAM policy setup were outside the verified activities in this module.
 - The optional AI coding-agent integration was declined.
 - The evidence has been cropped and identifying values, authentication URLs and account details redacted for publication. Never publish access keys, session tokens or credential caches.
@@ -362,27 +362,13 @@ Module 01 introduced me to cloud computing and basic AWS navigation and discover
 
 All 16 screenshots document actual learning activity. No infrastructure was deployed. Account hardening, network design and EC2 provisioning are reserved for later practical modules.
 
-## 11. Technical references and further reading
+## 11. Further reading
 
-The following official AWS resources support the technical explanations and command syntax; the screenshots are the source for the lab's observed results.
+Official AWS documentation used for reference and further study:
 
-1. [AWS — What is Cloud Computing?](https://aws.amazon.com/what-is-cloud-computing/)
-2. [AWS Global Infrastructure — AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
-3. [Amazon EC2 User Guide — Regions and Zones](https://docs.aws.amazon.com/en_gb/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
-4. [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
-5. [Amazon EC2 User Guide — What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)
-6. [Amazon EC2 T3 Instances](https://aws.amazon.com/ec2/instance-types/t3/)
-7. [Amazon EC2 On-Demand Pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
-8. [AWS CLI v2 — Installing or updating the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
-9. [AWS CLI — Login using console credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
-10. [AWS IAM — Root user best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html)
-11. [AWS IAM — Security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
-12. [AWS CLI — sts get-caller-identity](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html)
-13. [AWS CLI — ec2 describe-regions](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-regions.html)
-14. [AWS CLI — ec2 describe-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html)
-15. [AWS CLI — ec2 describe-instance-types](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html)
-16. [AWS CLI — Filtering output with JMESPath](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html)
-17. [AWS CLI — Setting output formats](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-output-format.html)
+- [AWS — What is Cloud Computing?](https://aws.amazon.com/what-is-cloud-computing/)
+- [Amazon EC2 User Guide — What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)
+- [AWS CLI v2 — Installing or updating the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 
 ---
 [Back to portfolio](../README.md)
