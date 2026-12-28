@@ -29,7 +29,7 @@ My objective as a beginner was to understand the infrastructure before provision
 - Discover regional service availability using public Systems Manager parameters.
 - Explain Multi-AZ high availability and Multi-Region disaster recovery, including ALB health checks, DNS failover, RTO and RPO.
 
-## 3. Technical fundamentals — what I learned today
+## 3. Technical fundamentals — what I learned
 
 | Concept | What I learned from the exercise |
 | --- | --- |

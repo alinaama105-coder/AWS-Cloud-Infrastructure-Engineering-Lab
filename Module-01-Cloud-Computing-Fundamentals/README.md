@@ -2,7 +2,6 @@
 
 | Lab detail | Configuration |
 | --- | --- |
-| Completion date | 26 December 2026 |
 | Level | Beginner — cloud computing fundamentals |
 | AWS environment | Personal AWS account |
 | Primary Region | Europe (London), `eu-west-2` |
@@ -29,7 +28,7 @@ As a beginner, my objective was to understand the AWS environment and learn basi
 - Discover Regions and EC2 resources programmatically.
 - Interpret JSON responses and use JMESPath to extract information into readable tables.
 
-## 3. Technical fundamentals — what I learned today
+## 3. Technical fundamentals — what I learned
 
 Before working with AWS, I wanted to understand the basic concepts behind the tasks in this lab.
 
@@ -159,7 +158,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 | Linux | $0.0118 |
 | Windows | $0.021 |
 
-**Result:** Windows had a higher displayed hourly compute rate. These prices were recorded on 26 December 2026 and are not a current quote or total cost estimate. Storage, data transfer, public IPv4 addresses, additional CPU credits where applicable, and other services may contribute to charges. Eligibility and credits must be checked before deployment.
+**Result:** Windows had a higher displayed hourly compute rate. These prices reflect the lab observations and are not a current quote or total cost estimate. Storage, data transfer, public IPv4 addresses, additional CPU credits where applicable, and other services may contribute to charges. Eligibility and credits must be checked before deployment.
 
 *Evidence: screenshot 06 above.*
 
@@ -365,7 +364,7 @@ All 16 screenshots document actual learning activity. No infrastructure was depl
 
 ## 11. Technical references and further reading
 
-The following official AWS resources were checked on 26 December 2026. They support the technical explanations and command syntax; the screenshots are the source for the lab's observed results.
+The following official AWS resources support the technical explanations and command syntax; the screenshots are the source for the lab's observed results.
 
 1. [AWS — What is Cloud Computing?](https://aws.amazon.com/what-is-cloud-computing/)
 2. [AWS Global Infrastructure — AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
