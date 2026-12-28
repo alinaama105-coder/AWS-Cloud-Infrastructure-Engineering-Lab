@@ -416,7 +416,7 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 </details>
 
-**Lesson:** Asynchronous cross-Region replication can leave recent writes unreplicated when the primary fails. Recovery time depends on failure detection, application readiness, database promotion where required, and DNS caching. A suitable TTL may reduce the DNS delay, but it does not guarantee immediate rerouting. Route 53 changes DNS responses; it does not promote a database, replicate data, or automatically make an application ready. A recovery procedure and testing are required. The business must determine acceptable RTO and RPO values before selecting a recovery strategy. [14–15]
+**Lesson:** Cross-Region data replication can involve a delay, meaning recent data may not have reached the recovery Region when the primary fails. Recovery time depends on failure detection, application readiness, database promotion where required, and DNS caching. A suitable TTL may reduce the DNS delay, but it does not guarantee immediate rerouting. Route 53 changes DNS responses; it does not promote a database, replicate data, or automatically make an application ready. A recovery procedure and testing are required. The business must determine acceptable RTO and RPO values before selecting a recovery strategy. [14–15]
 
 **Status:** Conceptual design only. No application, database replication, Route 53 records or regional failover test were deployed. No actual recovery times or data-loss measurements were obtained.
 
