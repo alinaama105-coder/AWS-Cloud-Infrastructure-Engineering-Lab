@@ -7,7 +7,7 @@ A hands-on, progressive AWS learning portfolio documenting practical cloud engin
 | Module | Focus | Evidence | Status |
 | --- | --- | ---: | --- |
 | [01 — Cloud Computing Fundamentals](Module-01-Cloud-Computing-Fundamentals/README.md) | AWS Console, EC2 fundamentals, regional discovery and AWS CLI in PowerShell | 16 screenshots | Complete |
-| [02 — AWS Global Infrastructure and Resilience](Module-02-AWS-Global-Infrastructure/README.md) | Availability Zones, regional infrastructure, subnet mapping and resilience design | 13 Console screenshots | In progress |
+| [02 — AWS Global Infrastructure and Resilience](Module-02-AWS-Global-Infrastructure/README.md) | Availability Zones, regional infrastructure, subnet mapping and resilience design | Pending publication | In progress |
 
 The repository grows one module at a time. Module 01 is an observational foundation lab: no cloud infrastructure was deployed. Future deployments will be documented only when performed.
 
