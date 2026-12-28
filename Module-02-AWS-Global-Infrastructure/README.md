@@ -1,6 +1,6 @@
 # Module 02 — AWS Global Infrastructure and Resilience
 
-![lab configuration — handwritten yellow table](04-Handwritten-Tables/01-lab-configuration.webp)
+<img src="04-Handwritten-Tables/01-lab-configuration.webp" alt="lab configuration — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -38,7 +38,7 @@ My objective as a beginner was to understand the infrastructure before provision
 
 ## 3. Technical fundamentals — what I learned
 
-![technical fundamentals — handwritten yellow table](04-Handwritten-Tables/02-technical-fundamentals.webp)
+<img src="04-Handwritten-Tables/02-technical-fundamentals.webp" alt="technical fundamentals — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -126,7 +126,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 *Evidence C06 — Four standard AZs and one Wavelength Zone.*
 
-![london zone mapping — handwritten yellow table](04-Handwritten-Tables/03-london-zone-mapping.webp)
+<img src="04-Handwritten-Tables/03-london-zone-mapping.webp" alt="london zone mapping — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -165,7 +165,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 *Evidence C08 — Existing London network resources.*
 
-![vpc resource inventory — handwritten yellow table](04-Handwritten-Tables/04-vpc-resource-inventory.webp)
+<img src="04-Handwritten-Tables/04-vpc-resource-inventory.webp" alt="vpc resource inventory — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -205,7 +205,7 @@ Displayed resource counts and availability results reflect the lab observations.
 
 *Evidence C11 — Public internet access, shared route table and ACL, and automatic public IPv4 assignment.*
 
-![subnet addressing — handwritten yellow table](04-Handwritten-Tables/05-subnet-addressing.webp)
+<img src="04-Handwritten-Tables/05-subnet-addressing.webp" alt="subnet addressing — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -257,7 +257,7 @@ Displayed resource counts and availability results reflect the lab observations.
 aws ec2 describe-availability-zones --region eu-west-2 --all-availability-zones --query "AvailabilityZones[].{Zone:ZoneName,ID:ZoneId,Type:ZoneType,State:State,OptIn:OptInStatus}" --output table --no-cli-pager
 ```
 
-![cli command arguments — handwritten yellow table](04-Handwritten-Tables/06-cli-command-arguments.webp)
+<img src="04-Handwritten-Tables/06-cli-command-arguments.webp" alt="cli command arguments — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -298,7 +298,7 @@ foreach ($Region in $Regions) {
 
 *Evidence P02 — The loop queried all three Regions. The input was pasted twice in the captured session; the command above is the clean equivalent.*
 
-![regional zone comparison — handwritten yellow table](04-Handwritten-Tables/07-regional-zone-comparison.webp)
+<img src="04-Handwritten-Tables/07-regional-zone-comparison.webp" alt="regional zone comparison — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -327,7 +327,7 @@ aws ec2 describe-instance-type-offerings --region eu-west-2 --location-type avai
 
 *Evidence P03 — Twelve zone/type offerings returned by the API.*
 
-![ec2 instance offerings — handwritten yellow table](04-Handwritten-Tables/08-ec2-instance-offerings.webp)
+<img src="04-Handwritten-Tables/08-ec2-instance-offerings.webp" alt="ec2 instance offerings — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -402,7 +402,7 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 *Evidence A02 — AI-assisted conceptual disaster recovery diagram annotated to show the intended recovery Region.*
 
-![disaster recovery assessment — handwritten yellow table](04-Handwritten-Tables/09-disaster-recovery-assessment.webp)
+<img src="04-Handwritten-Tables/09-disaster-recovery-assessment.webp" alt="disaster recovery assessment — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -422,7 +422,7 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 ## 8. Command reference
 
-![command reference — handwritten yellow table](04-Handwritten-Tables/10-command-reference.webp)
+<img src="04-Handwritten-Tables/10-command-reference.webp" alt="command reference — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -452,7 +452,7 @@ The discovery commands do not create, modify or delete AWS infrastructure. The l
 
 ## 10. Results and skills acquired
 
-![learning outcomes — handwritten yellow table](04-Handwritten-Tables/11-learning-outcomes.webp)
+<img src="04-Handwritten-Tables/11-learning-outcomes.webp" alt="learning outcomes — handwritten yellow table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
