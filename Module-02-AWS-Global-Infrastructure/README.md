@@ -485,6 +485,7 @@ Official AWS documentation used for reference and further study:
 - [Elastic Load Balancing — ALB target group health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
 - [Amazon Route 53 — Failover routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html)
 - [AWS Well-Architected Framework — Define recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html)
+- [AWS — Overview of Amazon Web Services (official whitepaper)](https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-overview/aws-overview.pdf)
 
 ---
 [Back to portfolio](../README.md)
