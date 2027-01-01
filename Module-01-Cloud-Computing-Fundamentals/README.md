@@ -1,5 +1,10 @@
 # Module 01 — Cloud Computing Fundamentals
 
+<img src="04-Handwritten-Tables/01-lab-configuration.webp" alt="lab configuration — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Lab detail | Configuration |
 | --- | --- |
 | Level | Beginner — cloud computing fundamentals |
@@ -9,6 +14,8 @@
 | Scope | Console exploration and read-only cloud resource discovery |
 | Evidence | 16 authentic screenshots |
 | Status | Introductory learning and practical exercises completed |
+
+</details>
 
 [Back to portfolio](../README.md)
 
@@ -32,6 +39,11 @@ As a beginner, my objective was to understand the AWS environment and learn basi
 
 Before working with AWS, I wanted to understand the basic concepts behind the tasks in this lab.
 
+<img src="04-Handwritten-Tables/02-technical-fundamentals.webp" alt="technical fundamentals — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Concept | What I learned from the exercise |
 | --- | --- |
 | Cloud computing | AWS provides computing resources without requiring me to buy a physical server. |
@@ -41,6 +53,8 @@ Before working with AWS, I wanted to understand the basic concepts behind the ta
 | Cloud pricing | I compared the displayed Linux and Windows hourly rates and understood that cost depends on the selected resources. |
 | AWS CLI | I installed the command-line tool and used it within PowerShell to retrieve information from AWS. |
 | AWS account security | I verified the signed-in identity and learned that protecting account access is part of my responsibility as an AWS customer. |
+
+</details>
 
 These are introductory concepts. The following practical exercises show how I explored them using my own AWS learning account.
 
@@ -92,6 +106,11 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 *Evidence 04 — Regional resource inventory before any deployment.*
 
+<img src="04-Handwritten-Tables/03-ec2-resource-inventory.webp" alt="ec2 resource inventory — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Resource | Observed quantity |
 | --- | ---: |
 | EC2 instances | 0 |
@@ -103,6 +122,8 @@ Opened the dashboard in London and inspected the regional resource counters and 
 | Load balancers | 0 |
 | Snapshots | 0 |
 | Default VPC | Present |
+
+</details>
 
 **Result:** Established an initial baseline: no EC2 instances in the London Region, with default networking resources already present. The resource counts are a point-in-time regional observation.
 
@@ -132,6 +153,11 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 *Evidence 07 — Instance family, supported root device, Nitro hypervisor and burstable performance.*
 
+<img src="04-Handwritten-Tables/04-t3-micro-specifications.webp" alt="t3 micro specifications — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Specification | Observed value |
 | --- | --- |
 | Instance family / size | T3 / micro |
@@ -145,6 +171,8 @@ Opened the dashboard in London and inspected the regional resource counters and 
 | Burstable performance support | True |
 | Free Tier eligibility | True, as displayed |
 
+</details>
+
 **Result:** Identified compute, memory, architecture and storage characteristics without launching an instance. Burstable performance does not imply unrestricted sustained CPU performance; network performance is also a maximum, not a guaranteed rate.
 
 ### Step 6 — Interpret basic EC2 pricing
@@ -153,10 +181,17 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 **Implementation:** Compared the hourly Linux and Windows prices in Evidence 06.
 
+<img src="04-Handwritten-Tables/05-ec2-pricing.webp" alt="ec2 pricing — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Operating system | Displayed on-demand hourly price (USD) |
 | --- | ---: |
 | Linux | $0.0118 |
 | Windows | $0.021 |
+
+</details>
 
 **Result:** Windows had a higher displayed hourly compute rate. These prices reflect the lab observations and are not a current quote or total cost estimate. Storage, data transfer, public IPv4 addresses, additional CPU credits where applicable, and other services may contribute to charges. Eligibility and credits must be checked before deployment.
 
@@ -252,11 +287,18 @@ aws sts get-caller-identity
 aws ec2 describe-regions --query "Regions[*].RegionName" --output table
 ```
 
+<img src="04-Handwritten-Tables/06-region-discovery-arguments.webp" alt="region discovery arguments — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Argument | Purpose |
 | --- | --- |
 | `describe-regions` | Retrieve Region information from EC2. |
 | `--query "Regions[*].RegionName"` | Extract each Region name using JMESPath. |
 | `--output table` | Display the extracted values as a readable table. |
+
+</details>
 
 ![14 — AWS CLI Region discovery](02-AWS-CLI-PowerShell/14-aws-cli-region-discovery.png)
 
@@ -298,6 +340,11 @@ No EC2 instances were returned in the London Region during the query. This agree
 aws ec2 describe-instance-types --instance-types t3.micro --region eu-west-2 --query "InstanceTypes[*].{Type:InstanceType,vCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}" --output table
 ```
 
+<img src="04-Handwritten-Tables/07-instance-type-arguments.webp" alt="instance type arguments — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Argument | Purpose |
 | --- | --- |
 | `--instance-types t3.micro` | Limit the request to the selected instance type. |
@@ -305,9 +352,16 @@ aws ec2 describe-instance-types --instance-types t3.micro --region eu-west-2 --q
 | `--query` | Project the type, default vCPUs and memory into named fields. |
 | `--output table` | Format the result for human review. |
 
+</details>
+
 ![16 — t3.micro specifications retrieved through the AWS CLI](02-AWS-CLI-PowerShell/16-aws-cli-t3-micro-specification-verification.png)
 
 *Evidence 16 — The CLI returned the t3.micro type, 2 vCPUs and 1024 MiB of memory.*
+
+<img src="04-Handwritten-Tables/08-cli-console-comparison.webp" alt="cli console comparison — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
 
 | Field | CLI result | Console comparison |
 | --- | --- | --- |
@@ -315,9 +369,16 @@ aws ec2 describe-instance-types --instance-types t3.micro --region eu-west-2 --q
 | vCPUs | 2 | Matches |
 | Memory | 1024 MiB | Matches 1 GiB |
 
+</details>
+
 **Result:** The API and console evidence were consistent. The query retrieved specifications only; it did not specify an instance ID or launch an EC2 server.
 
 ## 7. Command reference
+
+<img src="04-Handwritten-Tables/09-command-reference.webp" alt="command reference — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
 
 | Command or operation | Function | Evidence |
 | --- | --- | --- |
@@ -328,6 +389,8 @@ aws ec2 describe-instance-types --instance-types t3.micro --region eu-west-2 --q
 | `aws ec2 describe-regions` with query and table format | Discover enabled Regions | 14 |
 | `aws ec2 describe-instances --region eu-west-2` | Read regional inventory | 15 |
 | `aws ec2 describe-instance-types` with filters and query | Retrieve instance specifications | 16 |
+
+</details>
 
 The last four AWS API operations are discovery/identity operations, not deployment commands. The login step changes the local profile and establishes temporary credentials; it is not itself a read-only AWS resource query.
 
@@ -344,6 +407,11 @@ The last four AWS API operations are discovery/identity operations, not deployme
 
 ## 9. Results and skills acquired
 
+<img src="04-Handwritten-Tables/10-learning-outcomes.webp" alt="learning outcomes — handwritten yellow table" width="80%">
+
+<details>
+<summary>View copyable text table</summary>
+
 | Learning outcome | Evidence |
 | --- | --- |
 | Console navigation and Region selection | 01–03 |
@@ -355,6 +423,8 @@ The last four AWS API operations are discovery/identity operations, not deployme
 | Read-only regional and resource discovery | 14–15 |
 | JMESPath projection and structured output | 14, 16 |
 | Cross-checking console and CLI observations | 04, 06, 15–16 |
+
+</details>
 
 ## 10. Conclusion
 
