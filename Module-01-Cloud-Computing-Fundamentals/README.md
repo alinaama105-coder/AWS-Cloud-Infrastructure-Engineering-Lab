@@ -1,6 +1,6 @@
 # Module 01 — Cloud Computing Fundamentals
 
-<img src="04-Handwritten-Tables/01-lab-configuration.webp" alt="lab configuration — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/01-lab-configuration.webp" alt="lab configuration — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -39,7 +39,7 @@ As a beginner, my objective was to understand the AWS environment and learn basi
 
 Before working with AWS, I wanted to understand the basic concepts behind the tasks in this lab.
 
-<img src="04-Handwritten-Tables/02-technical-fundamentals.webp" alt="technical fundamentals — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/02-technical-fundamentals.webp" alt="technical fundamentals — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -106,7 +106,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 *Evidence 04 — Regional resource inventory before any deployment.*
 
-<img src="04-Handwritten-Tables/03-ec2-resource-inventory.webp" alt="ec2 resource inventory — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/03-ec2-resource-inventory.webp" alt="ec2 resource inventory — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -153,7 +153,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 *Evidence 07 — Instance family, supported root device, Nitro hypervisor and burstable performance.*
 
-<img src="04-Handwritten-Tables/04-t3-micro-specifications.webp" alt="t3 micro specifications — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/04-t3-micro-specifications.webp" alt="t3 micro specifications — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -181,7 +181,7 @@ Opened the dashboard in London and inspected the regional resource counters and 
 
 **Implementation:** Compared the hourly Linux and Windows prices in Evidence 06.
 
-<img src="04-Handwritten-Tables/05-ec2-pricing.webp" alt="ec2 pricing — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/05-ec2-pricing.webp" alt="ec2 pricing — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -287,7 +287,7 @@ aws sts get-caller-identity
 aws ec2 describe-regions --query "Regions[*].RegionName" --output table
 ```
 
-<img src="04-Handwritten-Tables/06-region-discovery-arguments.webp" alt="region discovery arguments — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/06-region-discovery-arguments.webp" alt="region discovery arguments — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -340,7 +340,7 @@ No EC2 instances were returned in the London Region during the query. This agree
 aws ec2 describe-instance-types --instance-types t3.micro --region eu-west-2 --query "InstanceTypes[*].{Type:InstanceType,vCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}" --output table
 ```
 
-<img src="04-Handwritten-Tables/07-instance-type-arguments.webp" alt="instance type arguments — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/07-instance-type-arguments.webp" alt="instance type arguments — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -358,7 +358,7 @@ aws ec2 describe-instance-types --instance-types t3.micro --region eu-west-2 --q
 
 *Evidence 16 — The CLI returned the t3.micro type, 2 vCPUs and 1024 MiB of memory.*
 
-<img src="04-Handwritten-Tables/08-cli-console-comparison.webp" alt="cli console comparison — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/08-cli-console-comparison.webp" alt="cli console comparison — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -375,7 +375,7 @@ aws ec2 describe-instance-types --instance-types t3.micro --region eu-west-2 --q
 
 ## 7. Command reference
 
-<img src="04-Handwritten-Tables/09-command-reference.webp" alt="command reference — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/09-command-reference.webp" alt="command reference — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
@@ -407,7 +407,7 @@ The last four AWS API operations are discovery/identity operations, not deployme
 
 ## 9. Results and skills acquired
 
-<img src="04-Handwritten-Tables/10-learning-outcomes.webp" alt="learning outcomes — handwritten yellow table" width="80%">
+<img src="04-Handwritten-Tables/10-learning-outcomes.webp" alt="learning outcomes — AWS-inspired table" width="80%">
 
 <details>
 <summary>View copyable text table</summary>
