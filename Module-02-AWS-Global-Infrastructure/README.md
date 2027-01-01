@@ -2,22 +2,6 @@
 
 <img src="04-Handwritten-Tables/01-lab-configuration.webp" alt="lab configuration — AWS-inspired table" width="80%">
 
-<details>
-<summary>View copyable text table</summary>
-
-| Lab detail | Configuration |
-| --- | --- |
-| Level | Beginner — AWS infrastructure and resilience fundamentals |
-| AWS environment | Personal AWS learning account |
-| Primary Region | Europe (London), `eu-west-2` |
-| Comparison Regions | Europe (Ireland), `eu-west-1`; Europe (Frankfurt), `eu-central-1` |
-| Tools | AWS Management Console, AWS CLI v2 and Windows PowerShell 5.1 |
-| Scope | Read-only infrastructure discovery, CLI verification and conceptual architecture exercises |
-| Evidence | 20 live lab screenshots and 2 annotated conceptual architecture screenshots |
-| Status | Complete — 16 practical and design exercises |
-
-</details>
-
 [Back to portfolio](../README.md)
 
 ## 1. Project overview
@@ -39,22 +23,6 @@ My objective as a beginner was to understand the infrastructure before provision
 ## 3. Technical fundamentals — what I learned
 
 <img src="04-Handwritten-Tables/02-technical-fundamentals.webp" alt="technical fundamentals — AWS-inspired table" width="80%">
-
-<details>
-<summary>View copyable text table</summary>
-
-| Concept | What I learned from the exercise |
-| --- | --- |
-| Region | A geographical AWS deployment area; I used London and compared it with Ireland and Frankfurt. |
-| Availability Zone | A distinct fault-isolation location within a Region. Resources spread across multiple AZs can reduce dependence on a single location. |
-| AZ ID | A consistent identifier for a physical AZ across AWS accounts. I compared the zone names and IDs in both the console and CLI. |
-| Local Zone / Wavelength Zone | Extensions of a Region that place selected services closer to users or telecommunications networks. They are not additional standard AZs. |
-| VPC and subnet | A VPC is a regional virtual network; a subnet belongs to one AZ. My existing VPC covered four London AZs. |
-| Route table / internet gateway | Route tables direct network traffic; an internet gateway enables a VPC to communicate with the internet when the necessary routing and addressing are present. |
-| High availability | Redundant application targets in multiple AZs can reduce interruption during an AZ failure. |
-| Disaster recovery | A separate recovery location and a documented recovery procedure can help restore service after a larger failure. |
-
-</details>
 
 ## 4. Lab environment and approach
 
@@ -128,19 +96,6 @@ Displayed resource counts and availability results reflect the lab observations.
 
 <img src="04-Handwritten-Tables/03-london-zone-mapping.webp" alt="london zone mapping — AWS-inspired table" width="80%">
 
-<details>
-<summary>View copyable text table</summary>
-
-| Zone name | Zone ID | Type | Opt-in status |
-| --- | --- | --- | --- |
-| eu-west-2a | euw2-az2 | Availability Zone | Not required |
-| eu-west-2b | euw2-az3 | Availability Zone | Not required |
-| eu-west-2c | euw2-az1 | Availability Zone | Not required |
-| eu-west-2d | euw2-az4 | Availability Zone | Not required |
-| eu-west-2-wl2-man-wlz-1 | euw2-wl2-man-wlz1 | Wavelength Zone | Not opted in |
-
-</details>
-
 **Result:** The five zone entries were marked available; only four were standard AZs. Availability and opt-in are different fields: an available Wavelength Zone is not necessarily enabled for my account.
 
 ### Step 6 — Open the London VPC service
@@ -167,24 +122,6 @@ Displayed resource counts and availability results reflect the lab observations.
 
 <img src="04-Handwritten-Tables/04-vpc-resource-inventory.webp" alt="vpc resource inventory — AWS-inspired table" width="80%">
 
-<details>
-<summary>View copyable text table</summary>
-
-| Resource | Observed quantity |
-| --- | ---: |
-| VPCs | 1 |
-| Subnets | 4 |
-| Route tables | 1 |
-| Internet gateways | 1 |
-| Network ACLs | 1 |
-| Security groups | 1 |
-| DHCP option sets | 1 |
-| NAT gateways | 0 |
-| VPC peering connections | 0 |
-| VPC endpoints | 0 |
-
-</details>
-
 **Result:** Established that the London environment already contained default networking resources. I did not create a custom network in this module.
 
 ### Step 8 — Inspect subnet placement, CIDR ranges and routing
@@ -206,18 +143,6 @@ Displayed resource counts and availability results reflect the lab observations.
 *Evidence C11 — Public internet access, shared route table and ACL, and automatic public IPv4 assignment.*
 
 <img src="04-Handwritten-Tables/05-subnet-addressing.webp" alt="subnet addressing — AWS-inspired table" width="80%">
-
-<details>
-<summary>View copyable text table</summary>
-
-| Availability Zone | Subnet IPv4 CIDR | Available IPv4 addresses |
-| --- | --- | ---: |
-| eu-west-2a | 172.31.16.0/20 | 4,091 |
-| eu-west-2b | 172.31.32.0/20 | 4,091 |
-| eu-west-2c | 172.31.0.0/20 | 4,091 |
-| eu-west-2d | 172.31.48.0/20 | 4,091 |
-
-</details>
 
 **Result:** Each AZ contained one default public subnet. A /20 contains 4,096 IPv4 addresses; the observed usable count of 4,091 is consistent with five addresses reserved by AWS. All four were configured to auto-assign public IPv4 addresses. This does not mean that every future instance will be reachable from the internet: addressing, routing, security groups, network ACLs and applicable public-access settings must all be considered.
 
@@ -259,18 +184,6 @@ aws ec2 describe-availability-zones --region eu-west-2 --all-availability-zones 
 
 <img src="04-Handwritten-Tables/06-cli-command-arguments.webp" alt="cli command arguments — AWS-inspired table" width="80%">
 
-<details>
-<summary>View copyable text table</summary>
-
-| Argument | Purpose |
-| --- | --- |
-| `--region eu-west-2` | Query the London Region. |
-| `--all-availability-zones` | Include zones regardless of the account opt-in status. |
-| `--query` | Select and name the five relevant fields. |
-| `--output table --no-cli-pager` | Show a readable table directly in the terminal. |
-
-</details>
-
 **Troubleshooting:** The initial attempt returned "Your session has expired." I reauthenticated and successfully repeated the query. An expired session is an authentication issue, not evidence that a Region is unavailable.
 
 ![CLI evidence 01 — London availability zone verification](02-AWS-CLI-PowerShell/01-powershell-availability-zone-verification.webp)
@@ -300,17 +213,6 @@ foreach ($Region in $Regions) {
 
 <img src="04-Handwritten-Tables/07-regional-zone-comparison.webp" alt="regional zone comparison — AWS-inspired table" width="80%">
 
-<details>
-<summary>View copyable text table</summary>
-
-| Region | Standard AZs | Local Zones returned | Wavelength Zones returned |
-| --- | ---: | ---: | ---: |
-| London (eu-west-2) | 4 | 0 | 1 |
-| Ireland (eu-west-1) | 3 | 0 | 0 |
-| Frankfurt (eu-central-1) | 3 | 4 | 0 |
-
-</details>
-
 **Result:** The full terminal output confirmed that Frankfurt returned Local Zones for Athens, Hamburg, Istanbul and Warsaw, all not opted in. The screenshot shows the beginning of Frankfurt's output; the remaining Local Zone entries were present in the captured text output, not visible in this frame. All three Regions returned standard AZs with available state and no opt-in requirement.
 
 ### Step 12 — Compare EC2 instance offerings by Availability Zone
@@ -328,17 +230,6 @@ aws ec2 describe-instance-type-offerings --region eu-west-2 --location-type avai
 *Evidence P03 — Twelve zone/type offerings returned by the API.*
 
 <img src="04-Handwritten-Tables/08-ec2-instance-offerings.webp" alt="ec2 instance offerings — AWS-inspired table" width="80%">
-
-<details>
-<summary>View copyable text table</summary>
-
-| Instance type | eu-west-2a | eu-west-2b | eu-west-2c | eu-west-2d |
-| --- | --- | --- | --- | --- |
-| t3.micro | Offered | Offered | Offered | Offered |
-| t3.small | Offered | Offered | Offered | Offered |
-| t4g.micro | Offered | Offered | Offered | Offered |
-
-</details>
 
 **Result:** All three types were listed in all four London standard AZs. An offering is not a capacity reservation or an assurance that an immediate launch will succeed. No instance was launched.
 
@@ -404,18 +295,6 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 <img src="04-Handwritten-Tables/09-disaster-recovery-assessment.webp" alt="disaster recovery assessment — AWS-inspired table" width="80%">
 
-<details>
-<summary>View copyable text table</summary>
-
-| Question | My assessment |
-| --- | --- |
-| Which Region takes over? | Ireland, `eu-west-1`, assuming the recovery environment is ready. |
-| Which service handles DNS failover? | Amazon Route 53, with primary and secondary failover records and appropriate health evaluation. |
-| What is RTO? | Recovery Time Objective: the maximum acceptable duration of service interruption. |
-| What is RPO? | Recovery Point Objective: the maximum acceptable data loss expressed as time. |
-
-</details>
-
 **Lesson:** Cross-Region data replication can involve a delay, meaning recent data may not have reached the recovery Region when the primary fails. Recovery time depends on failure detection, application readiness, database promotion where required, and DNS caching. A suitable TTL may reduce the DNS delay, but it does not guarantee immediate rerouting. Route 53 changes DNS responses; it does not promote a database, replicate data, or automatically make an application ready. A recovery procedure and testing are required. The business must determine acceptable RTO and RPO values before selecting a recovery strategy.
 
 **Status:** Conceptual design only. No application, database replication, Route 53 records or regional failover test were deployed. No actual recovery times or data-loss measurements were obtained.
@@ -423,20 +302,6 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 ## 8. Command reference
 
 <img src="04-Handwritten-Tables/10-command-reference.webp" alt="command reference — AWS-inspired table" width="80%">
-
-<details>
-<summary>View copyable text table</summary>
-
-| Command or operation | Function | Evidence |
-| --- | --- | --- |
-| `aws login` | Re-establish an expired CLI session when required | Step 10 troubleshooting |
-| `aws ec2 describe-availability-zones` | Discover standard AZs and zone extensions | P01 |
-| PowerShell `foreach` loop | Compare the same AWS query across Regions | P02 |
-| `aws ec2 describe-instance-type-offerings` | Verify type offerings by AZ | P03 |
-| `aws ec2 describe-subnets` | Read and compare subnet configuration | P04 |
-| `aws ssm get-parameters-by-path` | Retrieve public regional service metadata | P05 |
-
-</details>
 
 The discovery commands do not create, modify or delete AWS infrastructure. The login operation establishes temporary local CLI authentication.
 
@@ -453,25 +318,6 @@ The discovery commands do not create, modify or delete AWS infrastructure. The l
 ## 10. Results and skills acquired
 
 <img src="04-Handwritten-Tables/11-learning-outcomes.webp" alt="learning outcomes — AWS-inspired table" width="80%">
-
-<details>
-<summary>View copyable text table</summary>
-
-| Learning outcome | Evidence |
-| --- | --- |
-| Region and AZ identification; zone type and opt-in interpretation | C01, C04–C06, P01–P02 |
-| Cross-Region inventory and error interpretation | C02–C03 |
-| VPC resource discovery and network inventory | C07–C08 |
-| Subnet CIDR, AZ mapping and public-address configuration | C09–C11, P04 |
-| VPC details, DNS attributes and network relationships | C12–C15 |
-| AWS CLI authentication troubleshooting and JMESPath output | P01–P05 |
-| Multi-Region PowerShell automation | P02 |
-| EC2 offering verification | P03 |
-| Public service metadata discovery | P05 |
-| Multi-AZ availability and ALB health-check reasoning | A01 |
-| Multi-Region disaster recovery, Route 53, RTO and RPO | A02 |
-
-</details>
 
 **Conclusion:** I completed all 16 infrastructure discovery and conceptual design exercises in Module 02. The practical work strengthened my understanding of regional and zonal boundaries, existing VPC configuration, resource discovery using the AWS CLI, and the distinction between high availability and disaster recovery. The 22 screenshots support the learning outcomes, with 20 live observations and 2 labelled conceptual exercises. This establishes a foundation for later hands-on infrastructure configuration and deployment.
 
