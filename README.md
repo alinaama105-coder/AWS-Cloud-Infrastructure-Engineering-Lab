@@ -4,18 +4,18 @@ A hands-on, progressive AWS learning portfolio documenting practical cloud engin
 
 ## Learning progress
 
-**2 of 22 modules completed** — 20 modules remaining.
+**2 of 22 modules completed**. 20 modules remaining.
 
 | Module | Focus | Evidence | Status |
 | --- | --- | ---: | --- |
-| [01 — Cloud Computing Fundamentals](Module-01-Cloud-Computing-Fundamentals/README.md) | AWS Console, EC2 fundamentals, regional discovery and AWS CLI in PowerShell | 16 screenshots | Complete |
-| [02 — AWS Global Infrastructure and Resilience](Module-02-AWS-Global-Infrastructure/README.md) | Availability Zones, regional infrastructure, VPC subnet mapping, CLI verification, Multi-AZ and disaster recovery design | 22 screenshots (20 live, 2 conceptual) | Complete |
+| [01: Cloud Computing Fundamentals](Module-01-Cloud-Computing-Fundamentals/README.md) | AWS Console, EC2 fundamentals, regional discovery and AWS CLI in PowerShell | 16 screenshots | Complete |
+| [02: AWS Global Infrastructure and Resilience](Module-02-AWS-Global-Infrastructure/README.md) | Availability Zones, regional infrastructure, VPC subnet mapping, CLI verification, Multi-AZ and disaster recovery design | 22 screenshots (20 live, 2 conceptual) | Complete |
 
 **Total evidence:** 38 screenshots across the first two modules.
 
 The repository grows one module at a time. Modules 01 and 02 are observational foundation labs; Module 02 also includes conceptual architecture exercises. No new cloud infrastructure was deployed. Future deployments and validation results will be documented only when performed.
 
-## Documentation approach — standard for all 22 modules
+## Documentation approach: standard for all 22 modules
 
 1. Establish the learning objectives, lab environment, scope and technical fundamentals.
 2. Perform practical exercises, recording the purpose, implementation, commands, observed results and lessons learned.

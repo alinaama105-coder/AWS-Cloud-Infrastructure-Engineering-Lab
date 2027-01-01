@@ -1,6 +1,6 @@
-# Module 02 — AWS Global Infrastructure and Resilience
+# Module 02: AWS Global Infrastructure and Resilience
 
-<img src="04-Handwritten-Tables/01-lab-configuration.webp" alt="lab configuration — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/01-lab-configuration.webp" alt="lab configuration: AWS-inspired table" width="80%">
 
 [Back to portfolio](../README.md)
 
@@ -20,9 +20,9 @@ My objective as a beginner was to understand the infrastructure before provision
 - Discover regional service availability using public Systems Manager parameters.
 - Explain Multi-AZ high availability and Multi-Region disaster recovery, including ALB health checks, DNS failover, RTO and RPO.
 
-## 3. Technical fundamentals — what I learned
+## 3. Technical fundamentals: what I learned
 
-<img src="04-Handwritten-Tables/02-technical-fundamentals.webp" alt="technical fundamentals — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/02-technical-fundamentals.webp" alt="technical fundamentals: AWS-inspired table" width="80%">
 
 ## 4. Lab environment and approach
 
@@ -30,149 +30,149 @@ I used the London Region in the AWS Management Console and specified the Region 
 
 Displayed resource counts and availability results reflect the lab observations.
 
-## 5. Practical implementation — AWS Management Console
+## 5. Practical implementation: AWS Management Console
 
-### Step 1 — Identify London Availability Zones
+### Step 1: Identify London Availability Zones
 
 **What and why:** Region and AZ selection determine where workloads run and which failure domains they depend on.
 
 **Implementation:** Opened the London EC2 dashboard and reviewed the listed AZ names and IDs.
 
-![Console evidence 01 — London Availability Zone mapping](01-AWS-Console/01-london-availability-zone-mapping.webp)
+![Console evidence 01: London Availability Zone mapping](01-AWS-Console/01-london-availability-zone-mapping.webp)
 
-*Evidence C01 — Regional EC2 dashboard and zone mapping.*
+*Evidence C01: Regional EC2 dashboard and zone mapping.*
 
 **Result:** Four standard AZs were listed: `eu-west-2a`, `eu-west-2b`, `eu-west-2c` and `eu-west-2d`. The EC2 dashboard showed zero instances and zero running instances in London at the time of capture.
 
-### Step 2 — Explore AWS Global View
+### Step 2: Explore AWS Global View
 
 **What and why:** AWS Global View provides a cross-Region perspective of supported EC2 and VPC resources.
 
 **Implementation:** Opened Region Explorer in AWS Global View and reviewed the global resource summary.
 
-![Console evidence 02 — Global resource summary](01-AWS-Console/02-global-resource-summary.webp)
+![Console evidence 02: Global resource summary](01-AWS-Console/02-global-resource-summary.webp)
 
-*Evidence C02 — Global summary showing compute, storage, networking and security categories.*
+*Evidence C02: Global summary showing compute, storage, networking and security categories.*
 
 **Result:** The displayed summary reported zero compute resources, zero storage resources, 391 networking resources and 34 security resources. An error banner was present, so these figures must be treated as partial observations, not a complete or authoritative account-wide inventory. Default networking resources can exist even if I have not launched an EC2 instance.
 
-### Step 3 — Investigate the Global View error
+### Step 3: Investigate the Global View error
 
 **What and why:** An administrator needs to distinguish a failed inventory request from the absence of resources.
 
 **Implementation:** Expanded the error banner to inspect the service and Region messages.
 
-![Console evidence 03 — Outposts service subscription error](01-AWS-Console/03-outposts-service-subscription-error.webp)
+![Console evidence 03: Outposts service subscription error](01-AWS-Console/03-outposts-service-subscription-error.webp)
 
-*Evidence C03 — Outposts requests reported that the account access key required a service subscription.*
+*Evidence C03: Outposts requests reported that the account access key required a service subscription.*
 
 **Result:** The reported errors concerned Outposts across multiple Regions. I did not subscribe to Outposts or change account permissions. The message does not establish that the other services failed or that the account was compromised. I continued with the relevant London EC2 and VPC views and later verified the relevant resource data through the CLI.
 
-### Step 4 — Compare AWS Regions and opt-in status
+### Step 4: Compare AWS Regions and opt-in status
 
 **What and why:** AWS Regions have different sets of AZs and zone extensions. Not every Region is enabled for a given account.
 
 **Implementation:** Opened **Regions and Zones** in AWS Global View and inspected Region codes, status and zone counts.
 
-![Console evidence 04 — Regional infrastructure comparison](01-AWS-Console/04-regional-infrastructure-comparison.webp)
+![Console evidence 04: Regional infrastructure comparison](01-AWS-Console/04-regional-infrastructure-comparison.webp)
 
-*Evidence C04 — Region list containing enabled-by-default and disabled Regions.*
+*Evidence C04: Region list containing enabled-by-default and disabled Regions.*
 
 **Result:** The console displayed 35 Region entries at capture. London, Ireland and Frankfurt were enabled by default. This count is not the number of Regions enabled in my account and is not a claim about the current total number of AWS Regions.
 
-### Step 5 — Inspect London Region details and zone health
+### Step 5: Inspect London Region details and zone health
 
 **What and why:** The detailed Region view separates standard AZs from zone extensions and identifies whether a zone requires opt-in.
 
 **Implementation:** Selected London from the Region list, clicked **View details**, and opened the Zones tab.
 
-![Console evidence 05 — London Region selection](01-AWS-Console/05-london-region-selection.webp)
+![Console evidence 05: London Region selection](01-AWS-Console/05-london-region-selection.webp)
 
-*Evidence C05 — London selected for detailed inspection.*
+*Evidence C05: London selected for detailed inspection.*
 
-![Console evidence 06 — London zone health and status](01-AWS-Console/06-london-zone-health-and-status.webp)
+![Console evidence 06: London zone health and status](01-AWS-Console/06-london-zone-health-and-status.webp)
 
-*Evidence C06 — Four standard AZs and one Wavelength Zone.*
+*Evidence C06: Four standard AZs and one Wavelength Zone.*
 
-<img src="04-Handwritten-Tables/03-london-zone-mapping.webp" alt="london zone mapping — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/03-london-zone-mapping.webp" alt="london zone mapping: AWS-inspired table" width="80%">
 
 **Result:** The five zone entries were marked available; only four were standard AZs. Availability and opt-in are different fields: an available Wavelength Zone is not necessarily enabled for my account.
 
-### Step 6 — Open the London VPC service
+### Step 6: Open the London VPC service
 
 **What and why:** Opening the intended service in the correct Region helps avoid inspecting or managing resources in the wrong scope.
 
 **Implementation:** Selected **Open Europe (London)** and chose VPC in the service console dialog.
 
-![Console evidence 07 — VPC service selection](01-AWS-Console/07-vpc-service-selection.webp)
+![Console evidence 07: VPC service selection](01-AWS-Console/07-vpc-service-selection.webp)
 
-*Evidence C07 — Opening the VPC console in eu-west-2.*
+*Evidence C07: Opening the VPC console in eu-west-2.*
 
 **Result:** The VPC dashboard opened in the intended Region. This navigation did not create or modify resources.
 
-### Step 7 — Establish the VPC resource baseline
+### Step 7: Establish the VPC resource baseline
 
 **What and why:** Understanding the existing network inventory is important before designing or launching cloud workloads.
 
 **Implementation:** Opened the regional VPC dashboard and reviewed the resource counters.
 
-![Console evidence 08 — VPC infrastructure inventory](01-AWS-Console/08-vpc-infrastructure-inventory.webp)
+![Console evidence 08: VPC infrastructure inventory](01-AWS-Console/08-vpc-infrastructure-inventory.webp)
 
-*Evidence C08 — Existing London network resources.*
+*Evidence C08: Existing London network resources.*
 
-<img src="04-Handwritten-Tables/04-vpc-resource-inventory.webp" alt="vpc resource inventory — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/04-vpc-resource-inventory.webp" alt="vpc resource inventory: AWS-inspired table" width="80%">
 
 **Result:** Established that the London environment already contained default networking resources. I did not create a custom network in this module.
 
-### Step 8 — Inspect subnet placement, CIDR ranges and routing
+### Step 8: Inspect subnet placement, CIDR ranges and routing
 
 **What and why:** Subnet placement determines the AZ in which a network interface and its associated zonal resource can reside. Public subnet routing and IP assignment also affect potential internet connectivity.
 
 **Implementation:** Opened **Subnets** and inspected the subnet state, IPv4 CIDR blocks, AZs, available addresses, route table, network ACL and public IPv4 assignment settings.
 
-![Console evidence 09 — London subnet discovery](01-AWS-Console/09-london-subnet-discovery.webp)
+![Console evidence 09: London subnet discovery](01-AWS-Console/09-london-subnet-discovery.webp)
 
-*Evidence C09 — Four existing subnets marked available.*
+*Evidence C09: Four existing subnets marked available.*
 
-![Console evidence 10 — Subnet Availability Zone mapping](01-AWS-Console/10-subnet-availability-zone-mapping.webp)
+![Console evidence 10: Subnet Availability Zone mapping](01-AWS-Console/10-subnet-availability-zone-mapping.webp)
 
-*Evidence C10 — CIDR blocks, AZ identities and available IPv4 addresses.*
+*Evidence C10: CIDR blocks, AZ identities and available IPv4 addresses.*
 
-![Console evidence 11 — Subnet routing and security configuration](01-AWS-Console/11-subnet-routing-and-security-configuration.webp)
+![Console evidence 11: Subnet routing and security configuration](01-AWS-Console/11-subnet-routing-and-security-configuration.webp)
 
-*Evidence C11 — Public internet access, shared route table and ACL, and automatic public IPv4 assignment.*
+*Evidence C11: Public internet access, shared route table and ACL, and automatic public IPv4 assignment.*
 
-<img src="04-Handwritten-Tables/05-subnet-addressing.webp" alt="subnet addressing — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/05-subnet-addressing.webp" alt="subnet addressing: AWS-inspired table" width="80%">
 
 **Result:** Each AZ contained one default public subnet. A /20 contains 4,096 IPv4 addresses; the observed usable count of 4,091 is consistent with five addresses reserved by AWS. All four were configured to auto-assign public IPv4 addresses. This does not mean that every future instance will be reachable from the internet: addressing, routing, security groups, network ACLs and applicable public-access settings must all be considered.
 
-### Step 9 — Inspect default VPC configuration and resource map
+### Step 9: Inspect default VPC configuration and resource map
 
 **What and why:** The VPC resource map helps visualise how a regional network connects subnets in multiple AZs to routing and external connectivity.
 
 **Implementation:** Opened **Your VPCs**, selected the existing VPC, reviewed its details and switched to the Resource map tab.
 
-![Console evidence 12 — VPC configuration](01-AWS-Console/12-vpc-configuration.webp)
+![Console evidence 12: VPC configuration](01-AWS-Console/12-vpc-configuration.webp)
 
-*Evidence C12 — One available VPC with an IPv4 address range of 172.31.0.0/16.*
+*Evidence C12: One available VPC with an IPv4 address range of 172.31.0.0/16.*
 
-![Console evidence 13 — VPC network attributes](01-AWS-Console/13-vpc-network-attributes.webp)
+![Console evidence 13: VPC network attributes](01-AWS-Console/13-vpc-network-attributes.webp)
 
-*Evidence C13 — Default VPC designation, main route table, main ACL and DHCP option set.*
+*Evidence C13: Default VPC designation, main route table, main ACL and DHCP option set.*
 
-![Console evidence 14 — Selected VPC details](01-AWS-Console/14-vpc-selected-details.webp)
+![Console evidence 14: Selected VPC details](01-AWS-Console/14-vpc-selected-details.webp)
 
-*Evidence C14 — DNS hostnames and DNS resolution enabled; default tenancy and VPC network attributes.*
+*Evidence C14: DNS hostnames and DNS resolution enabled; default tenancy and VPC network attributes.*
 
-![Console evidence 15 — VPC resource map](01-AWS-Console/15-vpc-resource-map.webp)
+![Console evidence 15: VPC resource map](01-AWS-Console/15-vpc-resource-map.webp)
 
-*Evidence C15 — Four zonal subnets connected to a common route table and an internet gateway.*
+*Evidence C15: Four zonal subnets connected to a common route table and an internet gateway.*
 
 **Result:** Confirmed a single default VPC with IPv4 range `172.31.0.0/16`, no IPv6 CIDR shown, DNS support enabled, four subnets, one main route table and one internet gateway. The network map confirms the existing network relationships, but does not demonstrate an application, load balancing or fault-tolerant workload.
 
-## 6. Practical implementation — AWS CLI and PowerShell
+## 6. Practical implementation: AWS CLI and PowerShell
 
-### Step 10 — Verify London zone information through the AWS CLI
+### Step 10: Verify London zone information through the AWS CLI
 
 **What and why:** The CLI provides programmatic verification of console observations and includes zone identifiers, types and opt-in states.
 
@@ -182,17 +182,17 @@ Displayed resource counts and availability results reflect the lab observations.
 aws ec2 describe-availability-zones --region eu-west-2 --all-availability-zones --query "AvailabilityZones[].{Zone:ZoneName,ID:ZoneId,Type:ZoneType,State:State,OptIn:OptInStatus}" --output table --no-cli-pager
 ```
 
-<img src="04-Handwritten-Tables/06-cli-command-arguments.webp" alt="cli command arguments — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/06-cli-command-arguments.webp" alt="cli command arguments: AWS-inspired table" width="80%">
 
 **Troubleshooting:** The initial attempt returned "Your session has expired." I reauthenticated and successfully repeated the query. An expired session is an authentication issue, not evidence that a Region is unavailable.
 
-![CLI evidence 01 — London availability zone verification](02-AWS-CLI-PowerShell/01-powershell-availability-zone-verification.webp)
+![CLI evidence 01: London availability zone verification](02-AWS-CLI-PowerShell/01-powershell-availability-zone-verification.webp)
 
-*Evidence P01 — Successful read-only query after reauthentication.*
+*Evidence P01: Successful read-only query after reauthentication.*
 
 **Result:** The four standard AZs and the Wavelength Zone matched the console findings in Step 5.
 
-### Step 11 — Compare London, Ireland and Frankfurt using PowerShell
+### Step 11: Compare London, Ireland and Frankfurt using PowerShell
 
 **What and why:** Automating the same read-only query across multiple Regions makes comparisons reproducible without manually switching the console context.
 
@@ -207,15 +207,15 @@ foreach ($Region in $Regions) {
 }
 ```
 
-![CLI evidence 02 — Multi-Region zone comparison](02-AWS-CLI-PowerShell/02-powershell-multi-region-comparison.png)
+![CLI evidence 02: Multi-Region zone comparison](02-AWS-CLI-PowerShell/02-powershell-multi-region-comparison.png)
 
-*Evidence P02 — The loop queried all three Regions. The input was pasted twice in the captured session; the command above is the clean equivalent.*
+*Evidence P02: The loop queried all three Regions. The input was pasted twice in the captured session; the command above is the clean equivalent.*
 
-<img src="04-Handwritten-Tables/07-regional-zone-comparison.webp" alt="regional zone comparison — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/07-regional-zone-comparison.webp" alt="regional zone comparison: AWS-inspired table" width="80%">
 
 **Result:** The full terminal output confirmed that Frankfurt returned Local Zones for Athens, Hamburg, Istanbul and Warsaw, all not opted in. The screenshot shows the beginning of Frankfurt's output; the remaining Local Zone entries were present in the captured text output, not visible in this frame. All three Regions returned standard AZs with available state and no opt-in requirement.
 
-### Step 12 — Compare EC2 instance offerings by Availability Zone
+### Step 12: Compare EC2 instance offerings by Availability Zone
 
 **What and why:** An instance type offered in one location is not necessarily offered in every location. Checking offerings before selecting deployment locations helps avoid incompatible design assumptions.
 
@@ -225,15 +225,15 @@ foreach ($Region in $Regions) {
 aws ec2 describe-instance-type-offerings --region eu-west-2 --location-type availability-zone --filters "Name=instance-type,Values=t3.micro,t3.small,t4g.micro" --query "sort_by(InstanceTypeOfferings,&Location)[].{Zone:Location,InstanceType:InstanceType}" --output table --no-cli-pager
 ```
 
-![CLI evidence 03 — EC2 instance type offerings](02-AWS-CLI-PowerShell/03-powershell-ec2-instance-type-offerings.webp)
+![CLI evidence 03: EC2 instance type offerings](02-AWS-CLI-PowerShell/03-powershell-ec2-instance-type-offerings.webp)
 
-*Evidence P03 — Twelve zone/type offerings returned by the API.*
+*Evidence P03: Twelve zone/type offerings returned by the API.*
 
-<img src="04-Handwritten-Tables/08-ec2-instance-offerings.webp" alt="ec2 instance offerings — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/08-ec2-instance-offerings.webp" alt="ec2 instance offerings: AWS-inspired table" width="80%">
 
 **Result:** All three types were listed in all four London standard AZs. An offering is not a capacity reservation or an assurance that an immediate launch will succeed. No instance was launched.
 
-### Step 13 — Verify subnet attributes and address availability
+### Step 13: Verify subnet attributes and address availability
 
 **What and why:** CLI output provides independent access to the same underlying subnet attributes visible in the console. Sorting by AZ helps compare network placement.
 
@@ -243,13 +243,13 @@ aws ec2 describe-instance-type-offerings --region eu-west-2 --location-type avai
 aws ec2 describe-subnets --region eu-west-2 --query "sort_by(Subnets,&AvailabilityZone)[].{Zone:AvailabilityZone,ZoneID:AvailabilityZoneId,CIDR:CidrBlock,AvailableIPs:AvailableIpAddressCount,Default:DefaultForAz,PublicIPv4:MapPublicIpOnLaunch,State:State}" --output table --no-cli-pager
 ```
 
-![CLI evidence 04 — Subnet verification](02-AWS-CLI-PowerShell/04-powershell-subnet-verification.webp)
+![CLI evidence 04: Subnet verification](02-AWS-CLI-PowerShell/04-powershell-subnet-verification.webp)
 
-*Evidence P04 — Four subnet records sorted by zone.*
+*Evidence P04: Four subnet records sorted by zone.*
 
 **Result:** The CLI returned the same four CIDR ranges, AZ IDs and 4,091 available addresses per subnet as the console. Each returned `Default=True`, `PublicIPv4=True` and state `available`. This cross-check confirmed the existing configuration.
 
-### Step 14 — Discover regional AWS Systems Manager service availability
+### Step 14: Discover regional AWS Systems Manager service availability
 
 **What and why:** Public AWS Systems Manager Parameter Store metadata can help discover where a service is offered, supporting architecture planning without deploying that service.
 
@@ -259,23 +259,23 @@ aws ec2 describe-subnets --region eu-west-2 --query "sort_by(Subnets,&Availabili
 aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-infrastructure/services/ssm/regions --query "sort(Parameters[].Value)" --output table --no-cli-pager
 ```
 
-![CLI evidence 05 — SSM regional availability](02-AWS-CLI-PowerShell/05-powershell-ssm-regional-availability.png)
+![CLI evidence 05: SSM regional availability](02-AWS-CLI-PowerShell/05-powershell-ssm-regional-availability.png)
 
-*Evidence P05 — Public regional service metadata returned by Parameter Store.*
+*Evidence P05: Public regional service metadata returned by Parameter Store.*
 
 **Result:** The response listed Regions associated with Systems Manager, including London, Ireland and Frankfurt. The query reads AWS-published metadata; it does not prove my account is opted in to every listed Region or authorised to use every Systems Manager feature there. It did not create or retrieve any personal application secrets.
 
-## 7. Conceptual architecture exercises — resilience
+## 7. Conceptual architecture exercises: resilience
 
-### Step 15 — Design a Multi-AZ web application
+### Step 15: Design a Multi-AZ web application
 
 **Scenario:** A company requires a website in London that continues operating if one AZ fails.
 
 **Proposed design:** An Application Load Balancer (ALB) serves two EC2 web servers, one in `eu-west-2a` and one in `eu-west-2b`. Both AZs are enabled for the ALB, with registered application targets and relevant health checks. This uses the actual AZ availability and EC2 offering data discovered earlier in the lab.
 
-![Architecture evidence 01 — Annotated Multi-AZ scenario](03-Architecture-Diagrams/01-ai-assisted-multi-az-scenario-annotated.webp)
+![Architecture evidence 01: Annotated Multi-AZ scenario](03-Architecture-Diagrams/01-ai-assisted-multi-az-scenario-annotated.webp)
 
-*Evidence A01 — AI-assisted conceptual exercise, annotated with the failed and surviving targets during the learning session.*
+*Evidence A01: AI-assisted conceptual exercise, annotated with the failed and surviving targets during the learning session.*
 
 **My assessment:** If the instance in `eu-west-2a` fails and the instance in `eu-west-2b` remains healthy and reachable, the ALB should route requests to the healthy target in `eu-west-2b` after detecting the failure. This assumes sufficient surviving capacity and that application dependencies remain available.
 
@@ -283,17 +283,17 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 **Status:** Conceptual design only. No ALB, EC2 web servers or failover test were deployed.
 
-### Step 16 — Design a Multi-Region disaster recovery scenario
+### Step 16: Design a Multi-Region disaster recovery scenario
 
 **Scenario:** A company's primary application and database operate in London, with a recovery environment in Ireland.
 
 **Proposed design:** Maintain recovery application infrastructure in Ireland and replicate the database from London to Ireland. Use a Route 53 failover routing configuration to direct new DNS resolutions towards a healthy recovery endpoint when the primary endpoint becomes unhealthy. For supported AWS alias targets, health can be evaluated through the target; other endpoints may use separately configured health checks.
 
-![Architecture evidence 02 — Annotated disaster recovery scenario](03-Architecture-Diagrams/02-ai-assisted-disaster-recovery-scenario-annotated.webp)
+![Architecture evidence 02: Annotated disaster recovery scenario](03-Architecture-Diagrams/02-ai-assisted-disaster-recovery-scenario-annotated.webp)
 
-*Evidence A02 — AI-assisted conceptual disaster recovery diagram annotated to show the intended recovery Region.*
+*Evidence A02: AI-assisted conceptual disaster recovery diagram annotated to show the intended recovery Region.*
 
-<img src="04-Handwritten-Tables/09-disaster-recovery-assessment.webp" alt="disaster recovery assessment — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/09-disaster-recovery-assessment.webp" alt="disaster recovery assessment: AWS-inspired table" width="80%">
 
 **Lesson:** Cross-Region data replication can involve a delay, meaning recent data may not have reached the recovery Region when the primary fails. Recovery time depends on failure detection, application readiness, database promotion where required, and DNS caching. A suitable TTL may reduce the DNS delay, but it does not guarantee immediate rerouting. Route 53 changes DNS responses; it does not promote a database, replicate data, or automatically make an application ready. A recovery procedure and testing are required. The business must determine acceptable RTO and RPO values before selecting a recovery strategy.
 
@@ -301,7 +301,7 @@ aws ssm get-parameters-by-path --region eu-west-2 --path /aws/service/global-inf
 
 ## 8. Command reference
 
-<img src="04-Handwritten-Tables/10-command-reference.webp" alt="command reference — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/10-command-reference.webp" alt="command reference: AWS-inspired table" width="80%">
 
 The discovery commands do not create, modify or delete AWS infrastructure. The login operation establishes temporary local CLI authentication.
 
@@ -317,15 +317,15 @@ The discovery commands do not create, modify or delete AWS infrastructure. The l
 
 ## 10. Results and skills acquired
 
-<img src="04-Handwritten-Tables/11-learning-outcomes.webp" alt="learning outcomes — AWS-inspired table" width="80%">
+<img src="04-Handwritten-Tables/11-learning-outcomes.webp" alt="learning outcomes: AWS-inspired table" width="80%">
 
 **Conclusion:** I completed all 16 infrastructure discovery and conceptual design exercises in Module 02. The practical work strengthened my understanding of regional and zonal boundaries, existing VPC configuration, resource discovery using the AWS CLI, and the distinction between high availability and disaster recovery. The 22 screenshots support the learning outcomes, with 20 live observations and 2 labelled conceptual exercises. This establishes a foundation for later hands-on infrastructure configuration and deployment.
 
 ## 11. Further reading
 
-- [AWS — Overview of Amazon Web Services](https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-overview/aws-overview.pdf)
-- [AWS CLI — Command Reference](https://docs.aws.amazon.com/cli/latest/reference/)
-- [AWS Well-Architected Framework — Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html)
+- [AWS: Overview of Amazon Web Services](https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-overview/aws-overview.pdf)
+- [AWS CLI: Command Reference](https://docs.aws.amazon.com/cli/latest/reference/)
+- [AWS Well-Architected Framework: Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html)
 
 ---
 [Back to portfolio](../README.md)
