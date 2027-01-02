@@ -1,6 +1,6 @@
 # Module 03: AWS Identity and Access Management (IAM) Fundamentals
 
-<img src="03-Handwritten-Tables/01-lab-configuration.webp" alt="Lab configuration: personal AWS account, global IAM console, London CLI Region, PowerShell, seven exercises and nine evidence screenshots" width="80%">
+<img src="03-Technical-Tables/01-lab-configuration-professional.webp" alt="Lab configuration: personal AWS account, global IAM console, London CLI Region, PowerShell, seven exercises and nine evidence screenshots" width="80%">
 
 [Back to portfolio](../README.md)
 
@@ -21,7 +21,7 @@ This is a personal cloud engineering lab, not an employer or production environm
 
 ## 3. Technical fundamentals: what I learned
 
-<img src="03-Handwritten-Tables/02-identity-model.webp" alt="Identity model: root user, IAM user, group, role, IAM policy and MFA" width="80%">
+<img src="03-Technical-Tables/02-identity-model-professional.webp" alt="Identity model: root user, IAM user, group, role, IAM policy and MFA" width="80%">
 
 IAM is a global AWS service. Its identities and permissions are not confined to the London Region shown in my CLI configuration. Authentication establishes who is making a request; authorisation determines what that identity is allowed to do. A role's trust policy controls which principals can assume it, while its permissions determine what the assumed role can do.
 
@@ -106,7 +106,7 @@ Representative statement from the inspected policy [2]:
 }
 ```
 
-<img src="03-Handwritten-Tables/03-policy-assessment.webp" alt="Policy assessment: allowed EC2 discovery, load balancer discovery, metrics and Auto Scaling discovery; EC2 modification is not granted; resource wildcard covers all applicable resources" width="80%">
+<img src="03-Technical-Tables/03-policy-assessment-professional.webp" alt="Policy assessment: allowed EC2 discovery, load balancer discovery, metrics and Auto Scaling discovery; EC2 modification is not granted; resource wildcard covers all applicable resources" width="80%">
 
 **Result:** The policy allows the specified read/list operations for EC2, Elastic Load Balancing, CloudWatch and Auto Scaling. It does not grant actions such as `ec2:RunInstances`, `ec2:TerminateInstances` or security-group modification. The `Resource: "*"` wildcard is broad, and the action prefix `Describe*` covers matching actions. The policy is suitable for understanding the distinction between read and write permissions, but it is not automatically the minimum permission set for every job. Other applicable permissions and explicit denies affect effective access.
 
@@ -143,7 +143,7 @@ aws configure list
 
 *Evidence P01: Successful browser-based login, CLI version, caller identity, and configuration source. Authentication URL, account identifiers and credential values are masked.*
 
-<img src="03-Handwritten-Tables/04-cli-verification.webp" alt="CLI results: AWS CLI 2.44.8, Windows PowerShell 5.1, browser-based login, root identity, region eu-west-2 and login-sourced credentials" width="80%">
+<img src="03-Technical-Tables/04-cli-verification-professional.webp" alt="CLI results: AWS CLI 2.44.8, Windows PowerShell 5.1, browser-based login, root identity, region eu-west-2 and login-sourced credentials" width="80%">
 
 **Result:** The login completed successfully and the CLI reported version 2.44.8. AWS STS returned the current caller's `UserId`, `Account` and `Arn`. The ARN identified the root user; `aws configure list` showed credentials sourced from login and the configured Region `eu-west-2`. The identity check does not prove that an identity has permission to perform any particular infrastructure action [3].
 
